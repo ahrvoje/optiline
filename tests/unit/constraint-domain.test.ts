@@ -46,18 +46,18 @@ describe("profile limiting-constraint classification", () => {
       node({ q: DEFAULT_VEHICLE.vMaxMps ** 2 }),
       DEFAULT_VEHICLE,
     )).toBe("speed");
-    expect(limitingProfileConstraint(node({ q: 0, acceleration: 6 }), DEFAULT_VEHICLE))
+    expect(limitingProfileConstraint(node({ q: 0, acceleration: DEFAULT_VEHICLE.axPlus0 }), DEFAULT_VEHICLE))
       .toBe("acceleration");
-    expect(limitingProfileConstraint(node({ q: 0, acceleration: -14 }), DEFAULT_VEHICLE))
+    expect(limitingProfileConstraint(node({ q: 0, acceleration: -DEFAULT_VEHICLE.axMinus0 }), DEFAULT_VEHICLE))
       .toBe("braking");
   });
 
   it("keeps a validated speed-cap contact visible across adjacent intervals", () => {
     const qMax = DEFAULT_VEHICLE.vMaxMps ** 2;
     const domains = limitingProfileConstraints([
-      node({ q: 0, acceleration: 6 }),
+      node({ q: 0, acceleration: DEFAULT_VEHICLE.axPlus0 }),
       node({ q: 0.997 * qMax }),
-      node({ q: 0, acceleration: -14 }),
+      node({ q: 0, acceleration: -DEFAULT_VEHICLE.axMinus0 }),
     ], DEFAULT_VEHICLE);
     expect(domains).toEqual(["speed", "speed", "braking"]);
   });

@@ -1,0 +1,115 @@
+{
+ "id": "yas-marina",
+ "name": "Yas Marina Circuit",
+ "grandPrix": "Abu Dhabi Grand Prix",
+ "country": "United Arab Emirates",
+ "round": 23,
+ "officialLengthM": 5281,
+ "measuredLengthM": 5281.8,
+ "turns": 16,
+ "direction": "counterclockwise",
+ "geometrySource": "OpenStreetMap, relation 11378665; ways in driving order from the timing line: 168477013, 1469184731, 1469184732, 188337196, 1255169703, 1255169704. Extract of 2026-11-26 (Overpass API). Way centerlines chained, centripetal Catmull-Rom spline, 3 m Gaussian smoothing, resampled at 2-6 m. Local frame: equirectangular on WGS84, origin lat 24.47200, lon 54.60350.",
+ "licence": "ODbL 1.0, © OpenStreetMap contributors",
+ "widthNote": "No sourced general width found (a '12 m minimum' on the operator's track-hire pages could not be verified). Default 13 m used (6.5 m each side). Local value: turn 5 hairpin is a '20-meter-wide corner' (arabnews.com, 2021 rebuild), applied as 10 m each side over 30 m either side of the turn 5 marker, blended to the default over a further 60 m (the extent is a guess).",
+ "raceHeld2026": null,
+ "pole2026": null,
+ "corners": [
+  {
+   "number": 1,
+   "distanceM": 390.9,
+   "name": ""
+  },
+  {
+   "number": 2,
+   "distanceM": 641.0,
+   "name": ""
+  },
+  {
+   "number": 3,
+   "distanceM": 850.7,
+   "name": ""
+  },
+  {
+   "number": 4,
+   "distanceM": 1045.8,
+   "name": ""
+  },
+  {
+   "number": 5,
+   "distanceM": 1447.7,
+   "name": ""
+  },
+  {
+   "number": 6,
+   "distanceM": 2658.2,
+   "name": ""
+  },
+  {
+   "number": 7,
+   "distanceM": 2721.5,
+   "name": ""
+  },
+  {
+   "number": 8,
+   "distanceM": 2924.7,
+   "name": ""
+  },
+  {
+   "number": 9,
+   "distanceM": 3740.5,
+   "name": ""
+  },
+  {
+   "number": 10,
+   "distanceM": 4077.5,
+   "name": ""
+  },
+  {
+   "number": 11,
+   "distanceM": 4237.5,
+   "name": ""
+  },
+  {
+   "number": 12,
+   "distanceM": 4378.6,
+   "name": ""
+  },
+  {
+   "number": 13,
+   "distanceM": 4486.5,
+   "name": ""
+  },
+  {
+   "number": 14,
+   "distanceM": 4610.6,
+   "name": ""
+  },
+  {
+   "number": 15,
+   "distanceM": 4874.4,
+   "name": ""
+  },
+  {
+   "number": 16,
+   "distanceM": 5107.9,
+   "name": ""
+  }
+ ],
+ "weakSections": [
+  "s 4312-4432 m (near T12): OSM line had a kink tighter than 8 m radius (mapping artifact); replaced by a 10 m smoothing of the same line. Real corner shape is a guess here.",
+  "s 384-414 m (near T1): the F1 reference lap runs up to 7.9 m to the left of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 623-647 m (near T2): the F1 reference lap runs up to 7.9 m to the left of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 1020-1124 m (near T4): the F1 reference lap runs up to 7.8 m to the left of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 1405-1447 m (near T5): the F1 reference lap runs up to 8.5 m to the left of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 2639-2655 m (near T6): the F1 reference lap runs up to 8.3 m to the left of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 2860-2964 m (near T8): the F1 reference lap runs up to 8.4 m to the left of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 3744-3755 m (near T9): the F1 reference lap runs up to 7.2 m to the right of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 4358-4380 m (near T12): the F1 reference lap runs up to 9.4 m to the right of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 5109-5126 m (near T16): the F1 reference lap runs up to 7.8 m to the right of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 4367 m (near T12): OSM way 1255169703 runs more than 10 m from the F1 reference lap for 7 m.",
+  "s 3653 m: curvature peak (radius below 100 m) more than 80 m from any official turn marker; either the entry or exit of a long turn or an OSM mapping kink.",
+  "s 3836 m: curvature peak (radius below 100 m) more than 80 m from any official turn marker; either the entry or exit of a long turn or an OSM mapping kink.",
+  "s 3863 m: curvature peak (radius below 100 m) more than 80 m from any official turn marker; either the entry or exit of a long turn or an OSM mapping kink."
+ ],
+ "notes": "Way choice, driving direction, timing-line position and turn positions come from the MultiViewer circuit data (circuit_key 70, reference lap of 2021) fitted rigidly to the OSM line (lateral rms 3.5 m, p95 7.4 m, free-scale check 1.0016). The line itself is OSM only. Timing line = first point of that reference lap. No 2026 session yet for a cross-check; expect about 30 m accuracy along the track. Width consistency check (not used for the geometry): 12.6 % of the reference lap is farther than half-width minus 1 m (5.5 m) from the centerline. Corner distances = official turn markers projected on the centerline. Round = position among the 2026 meetings that OpenF1 lists as not cancelled (Bahrain in April and Saudi Arabia are listed as cancelled). Official length and turn count: formula1.com 2026 race page / Wikipedia."
+}

@@ -23,6 +23,7 @@ import type {
 import { GATE_COUNT, SPAN_COUNT } from "@/model/contracts";
 import type { WorldBounds } from "@/renderer/camera";
 import { boundsOfPoints, unionBounds } from "@/renderer/camera";
+import { gridFromOutline } from "@/solver/track-grid";
 
 /** One racing line: 128 complex preimage pairs + 64 gate point pairs. */
 export interface PhLineSpec {
@@ -748,7 +749,37 @@ export interface TrackGeometry {
   tolWorld: number;
 }
 
+/** Display geometry of a sampled circuit: edges at 1 m stations, lane as a quad strip. */
+function buildOutlineGeometry(track: CompiledTrackJson, tolWorld: number): TrackGeometry {
+  const grid = gridFromOutline(track.outline!, 1);
+  const n = grid.count;
+  const left = new Float32Array(2 * (n + 1)), right = new Float32Array(2 * (n + 1));
+  const centerline = new Float32Array(2 * (n + 1)), laneTris = new Float32Array(12 * n);
+  for (let k = 0; k <= n; k++) {
+    const i = k % n;
+    left[2 * k] = grid.x[i]! - grid.left[i]! * grid.ty[i]!;
+    left[2 * k + 1] = grid.y[i]! + grid.left[i]! * grid.tx[i]!;
+    right[2 * k] = grid.x[i]! + grid.right[i]! * grid.ty[i]!;
+    right[2 * k + 1] = grid.y[i]! - grid.right[i]! * grid.tx[i]!;
+    centerline[2 * k] = grid.x[i]!;
+    centerline[2 * k + 1] = grid.y[i]!;
+  }
+  for (let i = 0; i < n; i++) {
+    laneTris.set([
+      left[2 * i]!, left[2 * i + 1]!, right[2 * i]!, right[2 * i + 1]!, left[2 * i + 2]!, left[2 * i + 3]!,
+      right[2 * i]!, right[2 * i + 1]!, right[2 * i + 2]!, right[2 * i + 3]!, left[2 * i + 2]!, left[2 * i + 3]!,
+    ], 12 * i);
+  }
+  return {
+    left, right, laneTris, centerline,
+    startStripe: [left[0]!, left[1]!, right[0]!, right[1]!],
+    bounds: unionBounds(boundsOfPoints(left), boundsOfPoints(right)),
+    tolWorld,
+  };
+}
+
 export function buildTrackGeometry(track: CompiledTrackJson, tolWorld: number): TrackGeometry {
+  if (track.outline) return buildOutlineGeometry(track, 0);
   const left = tessellateBoundary(track.leftBoundary, tolWorld);
   const right = tessellateBoundary(track.rightBoundary, tolWorld);
   const bounds = unionBounds(boundsOfPoints(left), boundsOfPoints(right));

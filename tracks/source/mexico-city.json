@@ -1,0 +1,113 @@
+{
+  "id": "mexico-city",
+  "name": "Autódromo Hermanos Rodríguez",
+  "grandPrix": "Mexico City Grand Prix",
+  "country": "Mexico",
+  "round": 19,
+  "officialLengthM": 4304,
+  "measuredLengthM": 4297.2,
+  "turns": 17,
+  "direction": "clockwise",
+  "geometrySource": "TUMFTM racetrack-database, tracks/MexicoCity.csv (https://github.com/TUMFTM/racetrack-database); point order rotated to the timing line, coordinates and widths unchanged",
+  "licence": "LGPL-3.0",
+  "widthNote": "w_tr_right_m / w_tr_left_m are the TUMFTM values (distance from centerline to the right / left track edge in driving direction), copied without change. They are not re-measured for 2026; kerbs, run-off and track-limit lines are not included.",
+  "raceHeld2026": true,
+  "pole2026": {
+    "timeS": 76.514,
+    "driver": "Lewis HAMILTON",
+    "wet": false,
+    "note": "Fastest classified time (Q3) of the 2026 Qualifying session, OpenF1 session_key 11400, lap 19. OpenF1 weather: 0 of 72 samples with rainfall from session start to the pole lap (0 in the last 20 min)."
+  },
+  "corners": [
+    {
+      "number": 1,
+      "distanceM": 1194.2,
+      "name": ""
+    },
+    {
+      "number": 2,
+      "distanceM": 1265.5,
+      "name": ""
+    },
+    {
+      "number": 3,
+      "distanceM": 1332.8,
+      "name": ""
+    },
+    {
+      "number": 4,
+      "distanceM": 2026.4,
+      "name": ""
+    },
+    {
+      "number": 5,
+      "distanceM": 2102.3,
+      "name": ""
+    },
+    {
+      "number": 6,
+      "distanceM": 2240.5,
+      "name": ""
+    },
+    {
+      "number": 7,
+      "distanceM": 2575.0,
+      "name": ""
+    },
+    {
+      "number": 8,
+      "distanceM": 2692.2,
+      "name": ""
+    },
+    {
+      "number": 9,
+      "distanceM": 2769.4,
+      "name": ""
+    },
+    {
+      "number": 10,
+      "distanceM": 2957.5,
+      "name": ""
+    },
+    {
+      "number": 11,
+      "distanceM": 3063.4,
+      "name": ""
+    },
+    {
+      "number": 12,
+      "distanceM": 3621.6,
+      "name": ""
+    },
+    {
+      "number": 13,
+      "distanceM": 3799.5,
+      "name": ""
+    },
+    {
+      "number": 14,
+      "distanceM": 3878.8,
+      "name": ""
+    },
+    {
+      "number": 15,
+      "distanceM": 3923.1,
+      "name": ""
+    },
+    {
+      "number": 16,
+      "distanceM": 3987.0,
+      "name": ""
+    },
+    {
+      "number": 17,
+      "distanceM": 4113.9,
+      "name": ""
+    }
+  ],
+  "weakSections": [
+    "s = 3865-3865 m: 2026 pole lap trace is up to 3.1 m outside the modelled track edge (position data accuracy 1-2 m; kerbs and run-off are not in the model; width or centerline can be wrong here).",
+    "Start/finish straight: timing line position is known to about +-10 m only."
+  ],
+  "notes": "Corner distances: turn markers of the MultiViewer/F1 timing map (data year 2021) projected onto this centerline after a similarity fit of the map's reference lap (fit RMS 3.4 m). Markers are label positions near the apex, accuracy about 20 m. Layout check: the 2026 pole lap position trace (OpenF1 location, 280 samples) fits this centerline with RMS 3.5 m, maximum 9.6 m, no mirror, same point order as the driving order. The 2026 layout is the TUMFTM layout. Start line: the estimated timing line is -192.8 m along the centerline from TUMFTM point 0 (median position of the pole driver at OpenF1 lap date_start, 2026 Qualifying (13 laps, range -203.9..-183.5 m)); the point order is rotated by -39 points (-195.1 m) so the first point is the nearest centerline point. Estimated uncertainty of the timing line: 10 m. The F1 timing map (2021 data) puts its lap start at -212.9 m from TUMFTM point 0. Round: number 19 in the order of 2026 races that were not cancelled (OpenF1 meetings); the official FIA round number after the two cancellations is not confirmed. officialLengthM is the published F1 lap length from memory of the F1/FIA figures; not downloaded in this run."
+}

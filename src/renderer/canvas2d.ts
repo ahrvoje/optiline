@@ -46,7 +46,7 @@ export class Canvas2DRenderer implements TrackRenderer {
           if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
         }
         ctx.strokeStyle = primitive.color; ctx.lineWidth = primitive.widthPx;
-        ctx.setLineDash(primitive.dash ?? []); ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
+        ctx.setLineDash(primitive.dash ?? []); ctx.lineJoin = "round"; ctx.lineCap = primitive.flat ? "butt" : "round"; ctx.stroke();
       } else {
         ctx.fillStyle = primitive.color; ctx.setLineDash([]);
         for (let i = 0; i + 5 < primitive.tris.length; i += 6) {
@@ -73,8 +73,17 @@ export class Canvas2DRenderer implements TrackRenderer {
         ctx.strokeStyle = "#ffad66"; ctx.lineWidth = 1.5; ctx.stroke();
       }
     }
+    if (scene.zones) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.font = "700 11px system-ui"; ctx.textBaseline = "middle"; ctx.textAlign = "center";
+      for (const label of scene.zones.labels) {
+        const p = applyAffine(m, label.x, label.y), w = ctx.measureText(label.text).width;
+        ctx.fillStyle = label.selected ? "#ffffff" : "#0c1015cc"; ctx.fillRect(p[0] - w / 2 - 4, p[1] - 8, w + 8, 16);
+        ctx.fillStyle = label.selected ? "#0c1015" : "#9fd0ff"; ctx.fillText(label.text, p[0], p[1]);
+      }
+      ctx.textAlign = "start";
+    }
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.font="700 12px system-ui";ctx.textBaseline="middle";
-    for (const label of scene.labels) {const p=applyAffine(m,label.x,label.y),x=p[0]+10,y=p[1]-13,w=ctx.measureText(label.text).width;ctx.fillStyle="#0c1015dd";ctx.fillRect(x-4,y-9,w+8,18);ctx.fillStyle="#f6f8fa";ctx.fillText(label.text,x,y);}
+    for (const label of scene.labels) {const p=applyAffine(m,label.x,label.y),x=p[0]+14,y=p[1]-20,w=ctx.measureText(label.text).width;ctx.fillStyle="#0c1015dd";ctx.fillRect(x-4,y-9,w+8,18);ctx.fillStyle="#f6f8fa";ctx.fillText(label.text,x,y);}
   }
 
   dispose(): void { /* no retained GPU resources */ }

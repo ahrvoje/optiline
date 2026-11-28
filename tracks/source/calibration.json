@@ -1,0 +1,177 @@
+{
+  "melbourne": {
+    "gripFactor": 1.006,
+    "modelLapS": 78.532,
+    "pole2026S": 78.518,
+    "verified": true,
+    "calibrated": true
+  },
+  "shanghai": {
+    "gripFactor": 1.03,
+    "modelLapS": 92.041,
+    "pole2026S": 92.064,
+    "verified": true,
+    "calibrated": true
+  },
+  "suzuka": {
+    "gripFactor": 1,
+    "modelLapS": 88.775,
+    "pole2026S": 88.778,
+    "verified": true,
+    "calibrated": true
+  },
+  "miami": {
+    "gripFactor": 0.93,
+    "modelLapS": 87.787,
+    "pole2026S": 87.798,
+    "verified": true,
+    "calibrated": true
+  },
+  "montreal": {
+    "gripFactor": 1.017,
+    "modelLapS": 72.591,
+    "pole2026S": 72.578,
+    "verified": true,
+    "calibrated": true
+  },
+  "monaco": {
+    "gripFactor": 0.884,
+    "modelLapS": 72.082,
+    "pole2026S": 72.051,
+    "verified": true,
+    "calibrated": true
+  },
+  "catalunya": {
+    "gripFactor": 0.983,
+    "modelLapS": 74.707,
+    "pole2026S": 74.679,
+    "verified": true,
+    "calibrated": true
+  },
+  "spielberg": {
+    "gripFactor": 1.042,
+    "modelLapS": 66.139,
+    "pole2026S": 66.113,
+    "verified": true,
+    "calibrated": true
+  },
+  "silverstone": {
+    "gripFactor": 0.943,
+    "modelLapS": 88.083,
+    "pole2026S": 88.111,
+    "verified": true,
+    "calibrated": true
+  },
+  "spa-francorchamps": {
+    "gripFactor": 0.982,
+    "modelLapS": 104.364,
+    "pole2026S": 104.361,
+    "verified": true,
+    "calibrated": true
+  },
+  "hungaroring": {
+    "gripFactor": 1.029,
+    "modelLapS": 77.221,
+    "pole2026S": 77.207,
+    "verified": true,
+    "calibrated": true
+  },
+  "zandvoort": {
+    "gripFactor": 1.078,
+    "modelLapS": 71.167,
+    "pole2026S": 71.163,
+    "verified": true,
+    "calibrated": true
+  },
+  "monza": {
+    "gripFactor": 0.974,
+    "modelLapS": 81.782,
+    "pole2026S": 81.786,
+    "verified": true,
+    "calibrated": true
+  },
+  "madring": {
+    "gripFactor": 0.889,
+    "modelLapS": 91.817,
+    "pole2026S": 91.824,
+    "verified": true,
+    "calibrated": true
+  },
+  "baku": {
+    "gripFactor": 0.853,
+    "modelLapS": 102.502,
+    "pole2026S": 102.526,
+    "verified": true,
+    "calibrated": true
+  },
+  "sepang": {
+    "gripFactor": 0.915,
+    "modelLapS": 95.152,
+    "pole2026S": 95.13,
+    "verified": true,
+    "calibrated": true
+  },
+  "singapore": {
+    "gripFactor": 0.899,
+    "modelLapS": 91.364,
+    "pole2026S": 91.373,
+    "verified": true,
+    "calibrated": true
+  },
+  "austin": {
+    "gripFactor": 0.987,
+    "modelLapS": 94.009,
+    "pole2026S": 94.035,
+    "verified": true,
+    "calibrated": true
+  },
+  "mexico-city": {
+    "gripFactor": 0.932,
+    "modelLapS": 76.501,
+    "pole2026S": 76.514,
+    "verified": true,
+    "calibrated": true
+  },
+  "las-vegas": {
+    "gripFactor": 0.857,
+    "modelLapS": 93.873,
+    "pole2026S": 93.893,
+    "verified": true,
+    "calibrated": true
+  },
+  "interlagos": {
+    "gripFactor": 0.982,
+    "modelLapS": 70.15,
+    "pole2026S": null,
+    "verified": true,
+    "calibrated": false
+  },
+  "lusail": {
+    "gripFactor": 0.982,
+    "modelLapS": 85.4,
+    "pole2026S": null,
+    "verified": true,
+    "calibrated": false
+  },
+  "yas-marina": {
+    "gripFactor": 0.982,
+    "modelLapS": 85.04,
+    "pole2026S": null,
+    "verified": true,
+    "calibrated": false
+  },
+  "jeddah": {
+    "gripFactor": 0.982,
+    "modelLapS": 91.449,
+    "pole2026S": null,
+    "verified": true,
+    "calibrated": false
+  },
+  "sakhir": {
+    "gripFactor": 0.982,
+    "modelLapS": 89.339,
+    "pole2026S": null,
+    "verified": true,
+    "calibrated": false
+  }
+}

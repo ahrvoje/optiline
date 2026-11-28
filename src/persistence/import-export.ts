@@ -241,10 +241,25 @@ export function validateProfileShape(value: unknown): SavedProfileJson {
     return out as unknown as SavedProfileJson["profileNodes"][number];
   });
   const certificate = requireObject(obj["certificate"], "certificate");
-  if (obj["v2Representations"] === undefined) {
-    throw new ImportError("v2Representations", "canonical curvature representation is required");
+  // A profile carries either the legacy curvature representation or a sampled path.
+  const pathRaw = obj["path"];
+  let path: SavedProfileJson["path"];
+  if (pathRaw !== undefined) {
+    const pathObject = requireObject(pathRaw, "path");
+    const samples = pathObject["samples"];
+    const pathLengthM = pathObject["pathLengthM"];
+    if (!Array.isArray(samples) || samples.length < 40 || samples.length % 5 !== 0 ||
+        samples.length > 5 * 16384 ||
+        samples.some(item => typeof item !== "number" || !Number.isFinite(item)) ||
+        typeof pathLengthM !== "number" || !(pathLengthM > 0) || !Number.isFinite(pathLengthM)) {
+      throw new ImportError("path", "must hold a positive length and 5 finite numbers per sample");
+    }
+    path = { pathLengthM, samples: samples as number[] };
+  } else if (obj["v2Representations"] === undefined) {
+    throw new ImportError("v2Representations", "a sampled path or a curvature representation is required");
   }
-  const v2Representations = validateV2Representations(obj["v2Representations"]);
+  const v2Representations = obj["v2Representations"] === undefined ? undefined :
+    validateV2Representations(obj["v2Representations"]);
   // The imported profile object is passed to the certifier worker; the
   // worker recomputes and replaces every certificate field, so only the
   // structural presence is checked here.
@@ -267,7 +282,8 @@ export function validateProfileShape(value: unknown): SavedProfileJson {
     lapTimeS,
     profileNodes,
     certificate: certificate as unknown as SavedProfileJson["certificate"],
-    v2Representations,
+    ...(v2Representations === undefined ? {} : { v2Representations }),
+    ...(path === undefined ? {} : { path }),
   };
 }
 
@@ -588,6 +604,11 @@ function validateVehicleShape(value: unknown): VehicleSettings {
   if (kappa !== null && (typeof kappa !== "number" || !Number.isFinite(kappa))) {
     throw new ImportError("vehicleSettings.kappaMax", "must be null or a finite number");
   }
+  // Profiles saved before the engine power limit existed have no powerKw.
+  const power = obj["powerKw"] ?? null;
+  if (power !== null && (typeof power !== "number" || !Number.isFinite(power))) {
+    throw new ImportError("vehicleSettings.powerKw", "must be null or a finite number");
+  }
   return {
     massKg: out["massKg"]!,
     lengthM: out["lengthM"]!,
@@ -602,6 +623,7 @@ function validateVehicleShape(value: unknown): VehicleSettings {
     downforceAreaM2: out["downforceAreaM2"]!,
     airDensity: out["airDensity"]!,
     kappaMax: kappa,
+    powerKw: power,
   };
 }
 

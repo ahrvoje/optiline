@@ -1,0 +1,129 @@
+{
+ "id": "monaco",
+ "name": "Circuit de Monaco",
+ "grandPrix": "Monaco Grand Prix",
+ "country": "Monaco",
+ "round": 6,
+ "officialLengthM": 3337,
+ "measuredLengthM": 3311.1,
+ "turns": 19,
+ "kerbAllowanceM": 0,
+ "kerbNote": "Lined with walls: no usable kerb beyond the track edge.",
+ "direction": "clockwise",
+ "geometrySource": "OpenStreetMap ways (downloaded 2026-11-26 through Overpass), chosen by map-matching the F1 timing reference lap (MultiViewer circuit 22 year 2026; rigid fit, free-scale diagnostic 0.9994). Way ids in driving order: 166399479, 1453878835, 1081401616, 157719644, 254596486, 1551240830, 1551240829, 161775592, 1082515450, 161752645, 4229658, 4230009, 4230006, 434567309, 166399501, 568187257, 4230007, 1148675745, 1470365906, 1470365907, 1148199871, 41929969, 4230891, 1230247123, 160004393, 4229536, 1451501763, 348019480, 1081401613, 485746484, 503475642, 1081401614, 214636589, 1081401615, 39839529, 1081401617, 168681959, 60767229, 4226740, 1019174508, 166399479. Related OSM relations: 148194.",
+ "licence": "ODbL 1.0, © OpenStreetMap contributors",
+ "widthNote": "No sourced general width figure found: default 11 m (5.5 m each side) is used, which is probably too wide for most of Monaco. Hairpin (turn 6): 7 m (3.5 m each side), from an UNCONFIRMED web-search summary ('about 7 metres at its narrowest, at the hairpin'); smooth transition over about 50 m.",
+ "raceHeld2026": true,
+ "pole2026": {
+  "timeS": 72.051,
+  "driver": "Kimi ANTONELLI",
+  "wet": false,
+  "note": "Fastest lap of the 2026 Qualifying session (OpenF1 session_key 11295, driver 12, lap 27); not checked against the official pole or grid penalties. OpenF1 weather: rainfall flag set in 0 of 84 samples of the session."
+ },
+ "corners": [
+  {
+   "number": 1,
+   "distanceM": 195.0,
+   "name": "Sainte Devote"
+  },
+  {
+   "number": 2,
+   "distanceM": 586.0,
+   "name": "Beau Rivage"
+  },
+  {
+   "number": 3,
+   "distanceM": 753.0,
+   "name": "Massenet"
+  },
+  {
+   "number": 4,
+   "distanceM": 883.0,
+   "name": "Casino"
+  },
+  {
+   "number": 5,
+   "distanceM": 1109.9,
+   "name": "Mirabeau Haute"
+  },
+  {
+   "number": 6,
+   "distanceM": 1237.9,
+   "name": "Grand Hotel Hairpin"
+  },
+  {
+   "number": 7,
+   "distanceM": 1324.9,
+   "name": "Mirabeau Bas"
+  },
+  {
+   "number": 8,
+   "distanceM": 1407.9,
+   "name": "Portier"
+  },
+  {
+   "number": 9,
+   "distanceM": 1739.7,
+   "name": "Tunnel"
+  },
+  {
+   "number": 10,
+   "distanceM": 2065.4,
+   "name": "Nouvelle Chicane"
+  },
+  {
+   "number": 11,
+   "distanceM": 2122.4,
+   "name": "Nouvelle Chicane"
+  },
+  {
+   "number": 12,
+   "distanceM": 2351.4,
+   "name": "Tabac"
+  },
+  {
+   "number": 13,
+   "distanceM": 2506.4,
+   "name": "Louis Chiron"
+  },
+  {
+   "number": 14,
+   "distanceM": 2536.4,
+   "name": "Louis Chiron"
+  },
+  {
+   "number": 15,
+   "distanceM": 2675.4,
+   "name": "Piscine"
+  },
+  {
+   "number": 16,
+   "distanceM": 2698.4,
+   "name": "Piscine"
+  },
+  {
+   "number": 17,
+   "distanceM": 2773.4,
+   "name": ""
+  },
+  {
+   "number": 18,
+   "distanceM": 2893.4,
+   "name": "La Rascasse"
+  },
+  {
+   "number": 19,
+   "distanceM": 2983.3,
+   "name": "Antony Noghes"
+  }
+ ],
+ "weakSections": [
+  "s 631 m (near turn 2): 18.3 m sideways step between OSM ways that do not join (at way 1551240830, probably the other carriageway); replaced by a straight taper of up to 200 m, so the line is off the OSM ways there",
+  "s 1215-1265 m (near turn 6): track corridor set up to 1.3 m to the left of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 1340-1405 m (near turn 7): track corridor set up to 2.2 m to the left of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 1605-1800 m (near turn 9): track corridor set up to 10.9 m to the left of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 2530-2565 m (near turn 14): track corridor set up to 0.6 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 3035-3060 m (near turn 19): track corridor set up to 0.6 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)"
+ ],
+ "notes": "The OSM ways of the tunnel section lie up to about 15 m from the timing trace (no aerial imagery in a tunnel, and the timing position may also be weak there): geometry between turn 8 and turn 10 is the least certain part. Local frame: x east, y north, origin lat 43.737158 lon 7.425301. First point = start of the MultiViewer reference lap (timing line). Per-way centripetal Catmull-Rom, Gaussian smoothing 3 m, more smoothing where the radius would fall below 8 m within 45 m of an official turn (sharp OSM junctions) or below 35 m elsewhere (joins between OSM ways), resampled 2-6 m. Turn distances = MultiViewer turn markers projected on the centerline. Where the racing-line median of the fast laps was nearer than 1 m to an assumed edge, the corridor was moved sideways with unequal right/left widths (see weakSections); the line itself stays on the OSM way. Checks: length -0.78 % against official, self-crossings 0, minimum radius 8.9 m near turn 6."
+}

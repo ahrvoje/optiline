@@ -1,0 +1,128 @@
+{
+ "id": "las-vegas",
+ "name": "Las Vegas Strip Circuit",
+ "grandPrix": "Las Vegas Grand Prix",
+ "country": "United States",
+ "round": 21,
+ "officialLengthM": 6201,
+ "measuredLengthM": 6167.4,
+ "turns": 17,
+ "kerbAllowanceM": 0,
+ "kerbNote": "Lined with walls: no usable kerb beyond the track edge.",
+ "direction": "counterclockwise",
+ "geometrySource": "OpenStreetMap ways (downloaded 2026-11-26 through Overpass), chosen by map-matching the F1 timing reference lap (MultiViewer circuit 152 year 2026; rigid fit, free-scale diagnostic 0.9990). Way ids in driving order: 1456078470, 1456078477, 1456078476, 1223479151, 1456078475, 1224841829, 999044776, 999044779, 601671165, 1021115987, 1021115986, 601671148, 1030285388, 847458819, 847458820, 600520438, 601666024, 617055991, 1030307119, 617055993, 1050197067, 1030303970, 833858511, 600520431, 1349988690, 1084027767, 14323635, 1456078474, 1456078473, 1364789152, 1364789153, 1364789152, 1238536330, 1040116265, 601645722, 601645715, 759655748, 601644244, 601644239, 601644242, 1456078472, 759655748, 1101647966, 1101647967, 1009061534, 1417454723, 1009061533, 674621857, 601644233, 277512381, 1071482657, 1071482658, 1071482659, 1071482660, 1071867032, 1547082474, 1071482661, 1071482662, 600023001, 1071482663, 1043551491, 1059801988, 674621867, 423689767, 1486896083, 423686460, 374989499, 1362569857, 1032776580, 421265955, 1043464439, 218653391, 742140361, 1119837129, 1016480470, 1016480469, 1030067968, 423686234, 1036842429, 1033820973, 277512380, 1436769040, 1436769041, 1030066598, 281237564, 256266613, 1030290852, 1456078471, 1030290854, 1030290855, 281237566, 1030290856, 600519166, 435490976, 1436762463, 435490978, 601666019, 1456078478, 1456078470. No raceway relation found.",
+ "licence": "ODbL 1.0, © OpenStreetMap contributors",
+ "widthNote": "No sourced width figure found. Default used: 11 m track, 5.5 m each side, constant.",
+ "raceHeld2026": true,
+ "pole2026": {
+  "timeS": 93.893,
+  "driver": "Kimi ANTONELLI",
+  "wet": false,
+  "note": "Fastest lap of the 2026 Qualifying session (OpenF1 session_key 11416, driver 12, lap 25); not checked against the official pole or grid penalties. OpenF1 weather: rainfall flag set in 0 of 78 samples of the session."
+ },
+ "corners": [
+  {
+   "number": 1,
+   "distanceM": 276.0,
+   "name": ""
+  },
+  {
+   "number": 2,
+   "distanceM": 375.0,
+   "name": ""
+  },
+  {
+   "number": 3,
+   "distanceM": 564.0,
+   "name": ""
+  },
+  {
+   "number": 4,
+   "distanceM": 691.0,
+   "name": ""
+  },
+  {
+   "number": 5,
+   "distanceM": 1546.0,
+   "name": ""
+  },
+  {
+   "number": 6,
+   "distanceM": 1807.0,
+   "name": ""
+  },
+  {
+   "number": 7,
+   "distanceM": 2022.8,
+   "name": ""
+  },
+  {
+   "number": 8,
+   "distanceM": 2083.4,
+   "name": ""
+  },
+  {
+   "number": 9,
+   "distanceM": 2208.4,
+   "name": ""
+  },
+  {
+   "number": 10,
+   "distanceM": 2701.4,
+   "name": ""
+  },
+  {
+   "number": 11,
+   "distanceM": 2963.4,
+   "name": ""
+  },
+  {
+   "number": 12,
+   "distanceM": 3194.4,
+   "name": ""
+  },
+  {
+   "number": 13,
+   "distanceM": 3954.5,
+   "name": ""
+  },
+  {
+   "number": 14,
+   "distanceM": 5130.5,
+   "name": ""
+  },
+  {
+   "number": 15,
+   "distanceM": 5193.5,
+   "name": ""
+  },
+  {
+   "number": 16,
+   "distanceM": 5254.5,
+   "name": ""
+  },
+  {
+   "number": 17,
+   "distanceM": 6007.5,
+   "name": ""
+  }
+ ],
+ "weakSections": [
+  "s 115-260 m (near turn 1): track corridor set up to 2.0 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 915-980 m (near turn 4): track corridor set up to 1.1 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 926 m (near turn 4): 12.9 m sideways step between OSM ways that do not join (at way 601671165, probably the other carriageway); replaced by a straight taper of up to 154 m, so the line is off the OSM ways there",
+  "s 1515-1575 m (near turn 5): track corridor set up to 1.9 m to the left of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 1564 m (near turn 5): 16.1 m sideways step between OSM ways that do not join (at way 1349988690, probably the other carriageway); replaced by a straight taper of up to 192 m, so the line is off the OSM ways there",
+  "s 1790-1835 m (near turn 6): track corridor set up to 0.9 m to the left of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 1802 m (near turn 6): 14.5 m sideways step between OSM ways that do not join (at way 14323635, probably the other carriageway); replaced by a straight taper of up to 172 m, so the line is off the OSM ways there",
+  "s 2005-2090 m (near turn 7): track corridor set up to 5.0 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 2140-2200 m (near turn 8): track corridor set up to 1.1 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 2585-2665 m (near turn 10): track corridor set up to 4.1 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 2915 m (near turn 11): 17.6 m sideways step between OSM ways that do not join (at way 759655748, probably the other carriageway); replaced by a straight taper of up to 200 m, so the line is off the OSM ways there",
+  "s 3121 m (near turn 12): 17.9 m sideways step between OSM ways that do not join (at way 1101647966, probably the other carriageway); replaced by a straight taper of up to 200 m, so the line is off the OSM ways there",
+  "s 3185-3245 m (near turn 12): track corridor set up to 2.1 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 5143-5168 m (near turn 14): no OSM way within 12 m of the racing line; filled with the 2026 reference-lap racing line (28 m), which cuts corners",
+  "s 5210-5250 m (near turn 15): track corridor set up to 0.9 m to the left of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)"
+ ],
+ "notes": "No circuit relation in OSM: public-road ways were chosen by map-matching; Koval Lane, Sands Avenue, Las Vegas Boulevard and Harmon Avenue are mapped as two carriageways and the real track width and axis there are not known to me. Local frame: x east, y north, origin lat 36.116431 lon -115.165712. First point = start of the MultiViewer reference lap (timing line). Per-way centripetal Catmull-Rom, Gaussian smoothing 3 m, more smoothing where the radius would fall below 8 m within 45 m of an official turn (sharp OSM junctions) or below 35 m elsewhere (joins between OSM ways), resampled 2-6 m. Turn distances = MultiViewer turn markers projected on the centerline. Where the racing-line median of the fast laps was nearer than 1 m to an assumed edge, the corridor was moved sideways with unequal right/left widths (see weakSections); the line itself stays on the OSM way. Checks: length -0.54 % against official, self-crossings 0, minimum radius 10.0 m near turn 9."
+}

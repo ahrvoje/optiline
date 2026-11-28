@@ -1,0 +1,167 @@
+{
+ "id": "jeddah",
+ "name": "Jeddah Corniche Circuit",
+ "grandPrix": "Saudi Arabian Grand Prix",
+ "country": "Saudi Arabia",
+ "round": null,
+ "officialLengthM": 6174,
+ "measuredLengthM": 6167.4,
+ "turns": 27,
+ "kerbAllowanceM": 0,
+ "kerbNote": "Lined with walls: no usable kerb beyond the track edge.",
+ "direction": "counterclockwise",
+ "geometrySource": "OpenStreetMap ways (downloaded 2026-11-26 through Overpass), chosen by map-matching the F1 timing reference lap (MultiViewer circuit 149 year 2026; rigid fit, free-scale diagnostic 1.0002). Way ids in driving order: 1359884758, 1359884756, 1359884762, 1007989410, 1359884757, 1257884699, 1359884761, 1359884760, 1359884759, 1359884758. No raceway relation found.",
+ "licence": "ODbL 1.0, © OpenStreetMap contributors",
+ "widthNote": "No sourced width figure found. Default used: 11 m track, 5.5 m each side, constant.",
+ "raceHeld2026": false,
+ "pole2026": null,
+ "corners": [
+  {
+   "number": 1,
+   "distanceM": 483.5,
+   "name": ""
+  },
+  {
+   "number": 2,
+   "distanceM": 550.5,
+   "name": ""
+  },
+  {
+   "number": 3,
+   "distanceM": 698.5,
+   "name": ""
+  },
+  {
+   "number": 4,
+   "distanceM": 1001.5,
+   "name": ""
+  },
+  {
+   "number": 5,
+   "distanceM": 1109.5,
+   "name": ""
+  },
+  {
+   "number": 6,
+   "distanceM": 1266.5,
+   "name": ""
+  },
+  {
+   "number": 7,
+   "distanceM": 1386.5,
+   "name": ""
+  },
+  {
+   "number": 8,
+   "distanceM": 1460.5,
+   "name": ""
+  },
+  {
+   "number": 9,
+   "distanceM": 1618.5,
+   "name": ""
+  },
+  {
+   "number": 10,
+   "distanceM": 1725.5,
+   "name": ""
+  },
+  {
+   "number": 11,
+   "distanceM": 1828.5,
+   "name": ""
+  },
+  {
+   "number": 12,
+   "distanceM": 1918.5,
+   "name": ""
+  },
+  {
+   "number": 13,
+   "distanceM": 2446.5,
+   "name": ""
+  },
+  {
+   "number": 14,
+   "distanceM": 2769.5,
+   "name": ""
+  },
+  {
+   "number": 15,
+   "distanceM": 2975.5,
+   "name": ""
+  },
+  {
+   "number": 16,
+   "distanceM": 3108.5,
+   "name": ""
+  },
+  {
+   "number": 17,
+   "distanceM": 3208.5,
+   "name": ""
+  },
+  {
+   "number": 18,
+   "distanceM": 3432.5,
+   "name": ""
+  },
+  {
+   "number": 19,
+   "distanceM": 3631.5,
+   "name": ""
+  },
+  {
+   "number": 20,
+   "distanceM": 3841.5,
+   "name": ""
+  },
+  {
+   "number": 21,
+   "distanceM": 4042.5,
+   "name": ""
+  },
+  {
+   "number": 22,
+   "distanceM": 4288.5,
+   "name": ""
+  },
+  {
+   "number": 23,
+   "distanceM": 4381.5,
+   "name": ""
+  },
+  {
+   "number": 24,
+   "distanceM": 4525.5,
+   "name": ""
+  },
+  {
+   "number": 25,
+   "distanceM": 4818.5,
+   "name": ""
+  },
+  {
+   "number": 26,
+   "distanceM": 5180.5,
+   "name": ""
+  },
+  {
+   "number": 27,
+   "distanceM": 5566.5,
+   "name": ""
+  }
+ ],
+ "weakSections": [
+  "s 392-467 m (near turn 1): track corridor set up to 2.0 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 542-602 m (near turn 2): track corridor set up to 1.7 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 942-987 m (near turn 4): track corridor set up to 0.9 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 1137-1152 m (near turn 5): track corridor set up to 0.5 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 1877-1947 m (near turn 12): track corridor set up to 1.5 m to the left of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 2547-2572 m (near turn 13): track corridor set up to 0.6 m to the left of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 3047-3107 m (near turn 16): track corridor set up to 1.9 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 4397-4447 m (near turn 23): track corridor set up to 1.1 m to the left of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 5272-5342 m (near turn 26): track corridor set up to 1.1 m to the left of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)"
+ ],
+ "notes": "The 2026 Saudi Arabian Grand Prix was CANCELLED (OpenF1 meeting 1283 has is_cancelled=true; Wikipedia: announced 14 March 2026, not replaced), so round and pole2026 are null. The MultiViewer reference lap of circuit 149 is a 2022 FP1 lap (the 2026 file is identical to the 2025 file); OpenF1 2025 Qualifying laps were used for the racing-line check. Later wall changes at the circuit are in the model only as far as OSM has them. Local frame: x east, y north, origin lat 21.638888 lon 39.102743. First point = start of the MultiViewer reference lap (timing line). Per-way centripetal Catmull-Rom, Gaussian smoothing 3 m, more smoothing where the radius would fall below 8 m within 45 m of an official turn (sharp OSM junctions) or below 35 m elsewhere (joins between OSM ways), resampled 2-6 m. Turn distances = MultiViewer turn markers projected on the centerline. Where the racing-line median of the fast laps was nearer than 1 m to an assumed edge, the corridor was moved sideways with unequal right/left widths (see weakSections); the line itself stays on the OSM way. Checks: length -0.11 % against official, self-crossings 0, minimum radius 10.7 m near turn 4."
+}

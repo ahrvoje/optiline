@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101317"><link rel="icon" type="image/svg+xml" href="./favicon.svg"><title>Optiline · PH Racing Lab</title>  <script type="module" crossorigin src="./assets/index-Bc4Khbe-.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BRoJ0v8O.css">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101317"><link rel="icon" type="image/svg+xml" href="./favicon.svg"><title>Optiline · Racing Line Lab</title>  <script type="module" crossorigin src="./assets/index-COBmfAcA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BGWuVvOR.css">
 </head>
 <body>
   <div id="app" class="shell">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">OP</span><div><strong>OPTILINE</strong><small>PH RACING LAB</small></div></div>
+      <div class="brand"><span class="brand-mark">OP</span><div><strong>OPTILINE</strong><small>RACING LINE LAB</small></div></div>
       <div class="run-status">
         <div id="work-overlay" class="work-overlay" role="status" aria-live="polite" hidden>
           <span>OPTIMIZING</span>
@@ -26,23 +26,41 @@
       <section class="viewer-panel">
         <canvas id="track-canvas" aria-label="Track layout and racing lines"></canvas>
         <div id="track-editor" class="track-editor" hidden><label for="track-editor-name">CUSTOM TRACK</label><input id="track-editor-name" maxlength="80"><span>DRAG ORANGE NODES</span><button id="track-editor-done" type="button">DONE</button></div>
-        <div class="viewer-overlay top-left"><span id="track-name">—</span><small id="track-meta">—</small></div>
-        <div class="viewer-overlay top-right"><label for="focus-select">FOCUS</label><select id="focus-select"><option value="current">Current line</option></select></div>
+        <div class="viewer-overlay top-left"><span id="track-name">—</span><small id="track-meta">—</small><small id="track-attribution" class="track-attribution"></small></div>
+        <details id="track-legend" class="viewer-overlay track-legend" open><summary>LEGEND</summary><div id="track-legend-items"></div></details>
+        <div class="viewer-overlay top-right"><label for="focus-select" title="Line that the run features: its car has the focus, and the chart shows its profile">RUN LINE</label><select id="focus-select"><option value="current">Current line</option></select></div>
         <div class="viewer-overlay bottom-left viewer-footer">
-          <div class="metrics"><div><b id="lap-time">—</b><small>LAP TIME</small></div><div><b id="line-length">—</b><small>LINE LENGTH</small></div><div><b id="station-rate">—</b><small>STATIONS/S</small></div><div><b id="candidate-count">—</b><small>CANDIDATES</small></div><div><b id="optimization-time">—</b><small>OPT TIME</small></div></div>
+          <div class="metrics"><div><b id="lap-time">—</b><small>LAP TIME</small></div><div><b id="line-length">—</b><small>LINE LENGTH</small></div><div><b id="station-rate">—</b><small>ITERATIONS</small></div><div><b id="candidate-count">—</b><small>EDGE CLEARANCE</small></div><div><b id="optimization-time">—</b><small>OPT TIME</small></div></div>
         </div>
       </section>
-      <section class="control-panel">
+      <section id="control-panel" class="control-panel" data-tab="configuration">
         <div class="optimization-control"><button id="optimize-button" class="button optimize">OPTIMIZE</button></div>
+        <div class="panel-tabs" role="tablist"><button id="tab-configuration" type="button" role="tab" aria-selected="true">CONFIGURATION</button><button id="tab-analysis" type="button" role="tab" aria-selected="false">OVERTAKE ANALYSIS</button></div>
         <div class="configuration-head"><h1>Configuration</h1><button id="reset-button" class="button reset">RESET</button></div>
         <div class="configuration-scroll">
           <div id="settings-grid" class="settings-grid"></div>
+        </div>
+        <div id="analysis-panel" class="analysis-panel">
+          <label class="zones-toggle"><input id="zones-toggle" type="checkbox" checked><span>ZONES</span><span>track bands and markers</span></label>
+          <p id="analysis-empty" class="analysis-note">Press OPTIMIZE first. The analysis then runs by itself: it uses the optimal line as the primary line and marks every overtake chance in magenta on the track.</p>
+          <div id="analysis-body" hidden>
+            <p id="analysis-summary" class="analysis-note"></p>
+            <div class="analysis-controls">
+              <label for="corner-select">CORNER</label><select id="corner-select"></select>
+              <label for="gap-input" title="Time gap of the attacker behind the leader at the previous corner exit">GAP</label><span class="analysis-input"><input id="gap-input" type="number" step="0.05" min="0" max="3" value="0.3"><span>s</span></span>
+              <label for="tow-input" title="Drag reduction of the attacker in the slipstream">TOW</label><span class="analysis-input"><input id="tow-input" type="number" step="5" min="0" max="60" value="20"><span>%</span></span>
+            </div>
+            <div class="analysis-actions"><button id="analyze-corner-button" class="button" type="button">ANALYZE CORNER</button><button id="analyze-all-button" class="button" type="button">ALL CORNERS</button><span id="analysis-progress" class="analysis-progress" hidden></span></div>
+            <p id="analysis-detail" class="analysis-detail"></p>
+            <div class="analysis-actions demo-actions"><button id="demo-button" class="button" type="button" title="Loop two cars through the selected corner">▶ SHOW MANEUVER</button><select id="demo-select" aria-label="Overtake example"></select></div>
+            <p id="demo-caption" class="analysis-note"></p>
+            <table class="analysis-table"><thead><tr><th title="Corner">Corner</th><th title="Speed at brake onset and slowest speed, km/h">km/h</th><th title="Share of the braking distance driven inside a corner">In corner</th><th title="Lateral share of the grip limit when braking starts">Lat.</th><th title="Braking distance where a second car fits beside the primary line">Beside</th><th title="Largest gap at the previous corner exit from which an equal car gets alongside">Crit. gap</th><th title="Expected on-track passes per race, model calibrated on the 2026 races">Exp.</th><th title="On-track passes at this corner in the 2026 race">Real</th></tr></thead><tbody id="analysis-rows"></tbody></table>
+          </div>
         </div>
       </section>
     </main>
     <section class="chart-panel"><div class="chart-head"><div id="profile-labels" class="chart-labels" aria-label="Profile series"></div><div class="chart-controls"><div class="playback-speed"><label for="profile-axis-select">X AXIS</label><select id="profile-axis-select"><option value="time">Lap time</option><option value="distance">Track centerline distance</option></select></div><div class="playback-speed"><label for="speed-select">PLAYBACK</label><select id="speed-select"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div></div></div><canvas id="profile-canvas" aria-label="Speed acceleration stability and curvature profile"></canvas></section>
   </div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

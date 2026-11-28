@@ -1,0 +1,106 @@
+{
+ "id": "melbourne",
+ "name": "Albert Park Circuit",
+ "grandPrix": "Australian Grand Prix",
+ "country": "Australia",
+ "round": 1,
+ "officialLengthM": 5278,
+ "measuredLengthM": 5300.9,
+ "turns": 14,
+ "direction": "clockwise",
+ "geometrySource": "OpenStreetMap, relation 280443; ways in driving order from the timing line: 784076847, 987030977, 784076843, 784076839, 987030969, 1070446542, 784087846, 987030978, 987030966, 784083210, 987030982, 1050371045, 1013633268, 1013633269, 1050342733, 1021617920, 1021617874, 15856988, 979723480, 987030968, 784071296, 979723479, 979723477, 1253159342, 979723478, 1126808201, 987030972, 987030985, 987030974, 987030973. Extract of 2026-11-26 (Overpass API). Way centerlines chained, centripetal Catmull-Rom spline, 3 m Gaussian smoothing, resampled at 2-6 m. Local frame: equirectangular on WGS84, origin lat -37.84850, lon 144.97000.",
+ "licence": "ODbL 1.0, © OpenStreetMap contributors",
+ "widthNote": "No sourced width figure found. Default 13 m used (6.5 m each side), constant. The 2021/22 works widened several corners (old numbering: T1 +2.5 m, T3 +4 m, T6 +7.5 m, T13 +3 m, T15 +3.5 m; speedcafe.com, racingcircuits.info) but no base or resulting width is published, so these are NOT applied.",
+ "raceHeld2026": true,
+ "pole2026": {
+  "timeS": 78.518,
+  "driver": "George RUSSELL",
+  "wet": false,
+  "note": "Fastest lap in the OpenF1 'laps' data of the 2026 Qualifying session (session_key 11230), car 63, lap 21, tyre SOFT. Not checked against deleted lap times or the official classification."
+ },
+ "corners": [
+  {
+   "number": 1,
+   "distanceM": 359.8,
+   "name": "Brabham"
+  },
+  {
+   "number": 2,
+   "distanceM": 443.4,
+   "name": "Jones"
+  },
+  {
+   "number": 3,
+   "distanceM": 1088.8,
+   "name": ""
+  },
+  {
+   "number": 4,
+   "distanceM": 1247.4,
+   "name": ""
+  },
+  {
+   "number": 5,
+   "distanceM": 1448.9,
+   "name": ""
+  },
+  {
+   "number": 6,
+   "distanceM": 1875.5,
+   "name": ""
+  },
+  {
+   "number": 7,
+   "distanceM": 2001.2,
+   "name": ""
+  },
+  {
+   "number": 8,
+   "distanceM": 2206.4,
+   "name": ""
+  },
+  {
+   "number": 9,
+   "distanceM": 3318.5,
+   "name": ""
+  },
+  {
+   "number": 10,
+   "distanceM": 3434.7,
+   "name": ""
+  },
+  {
+   "number": 11,
+   "distanceM": 4136.7,
+   "name": ""
+  },
+  {
+   "number": 12,
+   "distanceM": 4414.8,
+   "name": ""
+  },
+  {
+   "number": 13,
+   "distanceM": 4659.2,
+   "name": ""
+  },
+  {
+   "number": 14,
+   "distanceM": 4828.9,
+   "name": ""
+  }
+ ],
+ "weakSections": [
+  "s 1825-1949 m (near T6): OSM line had a kink tighter than 8 m radius (mapping artifact); replaced by a 10 m smoothing of the same line. Real corner shape is a guess here.",
+  "s 355-363 m (near T1): the F1 reference lap runs up to 7.5 m to the right of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 1448-1448 m (near T5): the F1 reference lap runs up to 7.0 m to the right of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 1878-1895 m (near T6): the F1 reference lap runs up to 8.1 m to the right of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 1929-1972 m (near T7): the F1 reference lap runs up to 8.0 m to the left of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 4142-4166 m (near T11): the F1 reference lap runs up to 9.9 m to the right of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 4815-4845 m (near T14): the F1 reference lap runs up to 7.6 m to the right of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 1668 m: curvature peak (radius below 100 m) more than 80 m from any official turn marker; either the entry or exit of a long turn or an OSM mapping kink.",
+  "s 1681 m: curvature peak (radius below 100 m) more than 80 m from any official turn marker; either the entry or exit of a long turn or an OSM mapping kink.",
+  "Whole lap: the OSM ways are the centerlines of the public park roads (Aughtie Drive, Albert Road Drive, Lakeside Drive). At road junctions (turns 1, 3, 5, 6, 11, 13) the mapped line turns tighter than the racing surface, which uses the full widened junction. Corner radii there are too small by an unknown amount."
+ ],
+ "notes": "Way choice, driving direction, timing-line position and turn positions come from the MultiViewer circuit data (circuit_key 10, reference lap of 2022) fitted rigidly to the OSM line (lateral rms 2.8 m, p95 5.3 m, free-scale check 0.9993). The line itself is OSM only. Timing line = first point of that reference lap. Cross-check: the two fastest cars of 2026 Qualifying are +0 to +22 m from this point at their OpenF1 lap start and lap end times (clock scatter of about 0.2 s = 15 m), so the position is good to about 30 m. Width consistency check (not used for the geometry): 4.5 % of the reference lap is farther than half-width minus 1 m (5.5 m) from the centerline. Corner distances = official turn markers projected on the centerline. Round = position among the 2026 meetings that OpenF1 lists as not cancelled (Bahrain in April and Saudi Arabia are listed as cancelled). Official length and turn count: formula1.com 2026 race page / Wikipedia."
+}

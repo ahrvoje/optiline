@@ -1,0 +1,25 @@
+{
+  "id": "madring",
+  "name": "Madring (Madrid)",
+  "grandPrix": "Spanish Grand Prix",
+  "country": "Spain",
+  "round": 14,
+  "officialLengthM": 5414,
+  "turns": 22,
+  "direction": "clockwise",
+  "geometrySource": "OpenStreetMap relation 18813472; files madring-centerline.csv and madring-corners.csv",
+  "licence": "ODbL 1.0, © OpenStreetMap contributors",
+  "attribution": "Centerline: © OpenStreetMap contributors (ODbL). Widths: promoter design table.",
+  "minRadiusM": 9.5,
+  "widthNote": "Per-turn widths from madring.com, 12 m elsewhere, 15 m assumed on the pit straight.",
+  "raceHeld2026": true,
+  "pole2026": { "timeS": 91.824, "driver": "Lando Norris", "wet": false, "note": "OpenF1 session 11365, lap 18" },
+  "weakSections": [
+    "1543-1682 m (Turn 5/6 chicane and exit): mapped from older public-street ways. The chicane is too open in this geometry: the model minimum speed is 229 km/h, the 2026 pole lap shows 121 km/h. Do not trust model results for Turns 5 and 6",
+    "1703-1853 m: mapped from a street way",
+    "4006-4095 m (after Turn 17): mapped from a service way",
+    "4588-4751 m (approach to Turn 20): service way with 3 nodes over 280 m",
+    "4887-5008 m (Turn 21) and 5148-5263 m (Turn 22): service way; the official arcs are wider"
+  ],
+  "notes": "The turn list is in madring-corners.csv. The model has no banking; the banked Turn 12 is too slow."
+}

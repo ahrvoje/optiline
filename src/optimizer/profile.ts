@@ -31,8 +31,11 @@ function forwardReach(
   if (cap <= q0) return cap;
   const feasible = (q: number): boolean => {
     const midpoint = 0.5 * (q0 + q);
-    const net = vehicle.axPlus0 *
-      remainingLongitudinalCapacity(vehicle, gamma, midpoint, curvature) - delta * midpoint;
+    const traction = vehicle.axPlus0 *
+      remainingLongitudinalCapacity(vehicle, gamma, midpoint, curvature);
+    const engine = vehicle.powerKw == null || !(midpoint > 0) ? Infinity :
+      1000 * vehicle.powerKw / (vehicle.massKg * Math.sqrt(midpoint));
+    const net = Math.min(traction, engine) - delta * midpoint;
     return q <= q0 + 2 * ds * net;
   };
   if (feasible(cap)) return cap;

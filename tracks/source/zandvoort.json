@@ -1,0 +1,97 @@
+{
+ "id": "zandvoort",
+ "name": "Circuit Zandvoort",
+ "grandPrix": "Dutch Grand Prix",
+ "country": "Netherlands",
+ "round": 12,
+ "officialLengthM": 4259,
+ "measuredLengthM": 4258.9,
+ "turns": 14,
+ "direction": "clockwise",
+ "geometrySource": "OpenStreetMap, relation 13545573; ways in driving order from the timing line: 1311522211, 1311522212, 1313671989, 1311522213, 1313671990, 1311522214, 1311522215, 1311522216, 1311522217, 1311522218, 1311566938, 1311566937, 1313671991, 1311566939, 1313671992, 1311566940, 1311710253, 24626850, 1311765615, 1311802779, 1311822339, 1311822340, 1311822341, 1311879069. Extract of 2026-11-26 (Overpass API). Way centerlines chained, centripetal Catmull-Rom spline, 3 m Gaussian smoothing, resampled at 2-6 m. Local frame: equirectangular on WGS84, origin lat 52.38900, lon 4.54450.",
+ "licence": "ODbL 1.0, © OpenStreetMap contributors",
+ "widthNote": "10 m (5.0 m each side), constant: the only figure found is the tag width=10 on every OpenStreetMap way of the circuit (a mapper's estimate, not an official value). No official width found. UNCONFIRMED and probably low on the main straight and in the banked turns 3 and 14.",
+ "raceHeld2026": true,
+ "pole2026": {
+  "timeS": 71.163,
+  "driver": "Lando NORRIS",
+  "wet": false,
+  "note": "Fastest lap in the OpenF1 'laps' data of the 2026 Qualifying session (session_key 11349), car 1, lap 20, tyre SOFT. Not checked against deleted lap times or the official classification."
+ },
+ "corners": [
+  {
+   "number": 1,
+   "distanceM": 361.9,
+   "name": "Tarzanbocht"
+  },
+  {
+   "number": 2,
+   "distanceM": 675.3,
+   "name": "Gerlachbocht"
+  },
+  {
+   "number": 3,
+   "distanceM": 841.3,
+   "name": "Hugenholtzbocht"
+  },
+  {
+   "number": 4,
+   "distanceM": 1056.2,
+   "name": "Hunserug"
+  },
+  {
+   "number": 5,
+   "distanceM": 1242.4,
+   "name": ""
+  },
+  {
+   "number": 6,
+   "distanceM": 1403.4,
+   "name": "Rob Slotemakerbocht"
+  },
+  {
+   "number": 7,
+   "distanceM": 1705.1,
+   "name": "Scheivlak"
+  },
+  {
+   "number": 8,
+   "distanceM": 2027.9,
+   "name": "Mastersbocht"
+  },
+  {
+   "number": 9,
+   "distanceM": 2248.7,
+   "name": ""
+  },
+  {
+   "number": 10,
+   "distanceM": 2504.3,
+   "name": ""
+  },
+  {
+   "number": 11,
+   "distanceM": 3092.7,
+   "name": "Hans Ernstbocht"
+  },
+  {
+   "number": 12,
+   "distanceM": 3194.3,
+   "name": "Hans Ernstbocht"
+  },
+  {
+   "number": 13,
+   "distanceM": 3502.7,
+   "name": ""
+  },
+  {
+   "number": 14,
+   "distanceM": 3781.6,
+   "name": "Arie Luyendykbocht"
+  }
+ ],
+ "weakSections": [
+  "s 3141-3179 m (near T12): the F1 reference lap runs up to 8.6 m to the left of the OSM centerline, more than a 10 m track allows; centerline position or local width is doubtful."
+ ],
+ "notes": "Way choice, driving direction, timing-line position and turn positions come from the MultiViewer circuit data (circuit_key 55, reference lap of 2021) fitted rigidly to the OSM line (lateral rms 2.6 m, p95 5.3 m, free-scale check 1.0001). The line itself is OSM only. Timing line = first point of that reference lap. Cross-check: the two fastest cars of 2026 Qualifying are +10 to +29 m from this point at their OpenF1 lap start and lap end times (clock scatter of about 0.2 s = 15 m), so the position is good to about 30 m. Width consistency check (not used for the geometry): 12.1 % of the reference lap is farther than half-width minus 1 m (4.0 m) from the centerline. Corner distances = official turn markers projected on the centerline. Round = position among the 2026 meetings that OpenF1 lists as not cancelled (Bahrain in April and Saudi Arabia are listed as cancelled). Official length and turn count: formula1.com 2026 race page / Wikipedia."
+}

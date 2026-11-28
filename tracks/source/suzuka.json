@@ -1,0 +1,119 @@
+{
+  "id": "suzuka",
+  "name": "Suzuka Circuit",
+  "grandPrix": "Japanese Grand Prix",
+  "country": "Japan",
+  "round": 3,
+  "officialLengthM": 5807,
+  "measuredLengthM": 5802.9,
+  "turns": 18,
+  "direction": "clockwise",
+  "geometrySource": "TUMFTM racetrack-database, tracks/Suzuka.csv (https://github.com/TUMFTM/racetrack-database); point order rotated to the timing line, coordinates and widths unchanged",
+  "licence": "LGPL-3.0",
+  "widthNote": "w_tr_right_m / w_tr_left_m are the TUMFTM values (distance from centerline to the right / left track edge in driving direction), copied without change. They are not re-measured for 2026; kerbs, run-off and track-limit lines are not included.",
+  "raceHeld2026": true,
+  "pole2026": {
+    "timeS": 88.778,
+    "driver": "Kimi ANTONELLI",
+    "wet": false,
+    "note": "Fastest classified time (Q3) of the 2026 Qualifying session, OpenF1 session_key 11249, lap 11. OpenF1 weather: 0 of 55 samples with rainfall from session start to the pole lap (0 in the last 20 min)."
+  },
+  "corners": [
+    {
+      "number": 1,
+      "distanceM": 704.1,
+      "name": ""
+    },
+    {
+      "number": 2,
+      "distanceM": 820.3,
+      "name": ""
+    },
+    {
+      "number": 3,
+      "distanceM": 1069.1,
+      "name": "S Curves"
+    },
+    {
+      "number": 4,
+      "distanceM": 1201.9,
+      "name": "S Curves"
+    },
+    {
+      "number": 5,
+      "distanceM": 1356.9,
+      "name": "S Curves"
+    },
+    {
+      "number": 6,
+      "distanceM": 1523.4,
+      "name": "S Curves"
+    },
+    {
+      "number": 7,
+      "distanceM": 1852.3,
+      "name": "Dunlop"
+    },
+    {
+      "number": 8,
+      "distanceM": 2266.1,
+      "name": "Degner 1"
+    },
+    {
+      "number": 9,
+      "distanceM": 2422.1,
+      "name": "Degner 2"
+    },
+    {
+      "number": 10,
+      "distanceM": 2740.2,
+      "name": ""
+    },
+    {
+      "number": 11,
+      "distanceM": 2897.8,
+      "name": "Hairpin"
+    },
+    {
+      "number": 12,
+      "distanceM": 3153.4,
+      "name": ""
+    },
+    {
+      "number": 13,
+      "distanceM": 3790.7,
+      "name": "Spoon"
+    },
+    {
+      "number": 14,
+      "distanceM": 3950.1,
+      "name": "Spoon"
+    },
+    {
+      "number": 15,
+      "distanceM": 4990.2,
+      "name": "130R"
+    },
+    {
+      "number": 16,
+      "distanceM": 5384.3,
+      "name": "Casio Triangle"
+    },
+    {
+      "number": 17,
+      "distanceM": 5458.8,
+      "name": "Casio Triangle"
+    },
+    {
+      "number": 18,
+      "distanceM": 5625.8,
+      "name": ""
+    }
+  ],
+  "weakSections": [
+    "Start/finish straight: timing line position is known to about +-10 m only.",
+    "Width: TUMFTM total track width is below 9 m on 34 % of the lap (minimum 7.8 m at s = 2724 m). This is narrow for an F1 circuit; the widths are not verified against the real track.",
+    "Figure-of-eight: the centerline crosses itself at the bridge after Degner 2 / before 130R; the two levels are not connected."
+  ],
+  "notes": "Corner distances: turn markers of the MultiViewer/F1 timing map (data year 2025) projected onto this centerline after a similarity fit of the map's reference lap (fit RMS 1.7 m). Markers are label positions near the apex, accuracy about 20 m. Layout check: the 2026 pole lap position trace (OpenF1 location, 348 samples) fits this centerline with RMS 1.7 m, maximum 4.5 m, no mirror, same point order as the driving order. The 2026 layout is the TUMFTM layout. Start line: the estimated timing line is +22.5 m along the centerline from TUMFTM point 0 (median position of the pole driver at OpenF1 lap date_start, 2026 Qualifying (10 laps, range 15.1..28.8 m)); the point order is rotated by 4 points (+20.0 m) so the first point is the nearest centerline point. Estimated uncertainty of the timing line: 10 m. The F1 timing map (2025 data) puts its lap start at +21.7 m from TUMFTM point 0. Direction: the figure-of-eight has both senses; the first part (start line to the crossover) and the signed area are clockwise. Round: number 3 in the order of 2026 races that were not cancelled (OpenF1 meetings); the official FIA round number after the two cancellations is not confirmed. officialLengthM is the published F1 lap length from memory of the F1/FIA figures; not downloaded in this run."
+}

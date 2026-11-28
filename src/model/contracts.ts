@@ -116,32 +116,56 @@ export interface VehicleSettings {
   airDensity: number;
   /** null = disabled (§11.1). */
   kappaMax: number | null;
+  /** Engine power limit; null = traction-limited only. */
+  powerKw: number | null;
 }
 
 export const GRAVITY = 9.80665;
 
+/**
+ * Point-mass stand-in for a 2026 Formula 1 car in qualifying trim.
+ *
+ * Fitted by tools/calibrate-vehicle.ts to the speed traces of eleven 2026 pole laps on circuits
+ * with measured geometry (traction, braking, tire grip, drag, downforce, power). These values
+ * are the result of that tool: the car with the least error on its own optimal lines. They give
+ * 2.2 g of tire grip in a slow turn, 4.0 g in a turn at 250 km/h, and 4.7 g of braking at
+ * 320 km/h. The traces do not separate tire grip from downforce well: values of ay0 from 21 to
+ * 23.5 with downforce areas from 2.2 to 1.5 m^2 fit within 5 % of each other. The fit assumes
+ * the kerb allowance of the circuits (0.5 m, see tools/build-circuits.mjs); without it the same
+ * laps need more downforce.
+ *
+ * Fixed from the rules and the data, not fitted: mass (768 kg minimum plus fuel), width, and top
+ * speed (highest pole-lap speed of 2026, 351 km/h). The turning limit stays at one car length
+ * (5.4 m). The tightest driven radius of 2026 is about 7 m (Monaco hairpin), but with that limit
+ * the solver finds no start line on some of the sampled circuits.
+ *
+ * The power is an average. The real car has more at low speed and loses 30 to 40 km/h to energy
+ * recovery at the end of a long straight; one constant power cannot show both.
+ */
 export const DEFAULT_VEHICLE: VehicleSettings = {
-  massKg: 900,
-  lengthM: 4.8,
-  widthM: 2.0,
+  massKg: 770,
+  lengthM: 5.4,
+  widthM: 1.9,
   safetyMarginM: 0,
-  vMaxMps: 91.6667,
-  axPlus0: 6.0,
-  axMinus0: 14.0,
-  ay0: 15.0,
+  vMaxMps: 97.5,
+  axPlus0: 10.9,
+  axMinus0: 16.45,
+  ay0: 21.25,
   ellipseP: 2.0,
-  dragAreaM2: 1.0,
-  downforceAreaM2: 3.0,
+  dragAreaM2: 1.07,
+  downforceAreaM2: 2.18,
   airDensity: 1.225,
   kappaMax: null,
+  powerKw: 553,
 };
 
 export interface VehicleRange {
   min: number;
   max: number;
 }
-export const VEHICLE_RANGES: Record<Exclude<keyof VehicleSettings, "kappaMax">, VehicleRange> & {
+export const VEHICLE_RANGES: Record<Exclude<keyof VehicleSettings, "kappaMax" | "powerKw">, VehicleRange> & {
   kappaMax: VehicleRange;
+  powerKw: VehicleRange;
 } = {
   massKg: { min: 100, max: 5000 },
   lengthM: { min: 1, max: 30 },
@@ -156,6 +180,7 @@ export const VEHICLE_RANGES: Record<Exclude<keyof VehicleSettings, "kappaMax">, 
   downforceAreaM2: { min: 0, max: 20 },
   airDensity: { min: 0.5, max: 1.5 },
   kappaMax: { min: 0.001, max: 2 },
+  powerKw: { min: 20, max: 2000 },
 };
 
 export interface OptimizerSettings {
@@ -200,6 +225,27 @@ export interface CompiledTrackJson {
   renderSeeds: number[]; // tessellation seed parameters
   compilerVersion: number;
   certificateReport: CertificateReportJson;
+  /** Sampled circuit geometry; when present the PH fields above are empty. */
+  outline?: TrackOutlineJson;
+  /** Vehicle settings that suit this track; the lab default applies if absent. */
+  vehiclePreset?: VehicleSettings;
+}
+
+/** Closed centerline in driving order with per-point edge distances (m). */
+export interface TrackOutlineJson {
+  x: number[];
+  y: number[];
+  left: number[];
+  right: number[];
+  /** Official turn numbers with their distance from the start line. */
+  corners: { number: number; name: string; distanceM: number }[];
+  /** Distance from the timing line of every on-track pass of the 2026 race; null without race data. */
+  racePassesM?: number[] | null;
+  /** Width of usable kerb beyond each track edge, m (default 0): the car may leave the edge by this much. */
+  kerbM?: number;
+  /** Driven line of the fastest 2026 qualifying laps: offset from the centerline at each point, left positive, in metres. */
+  realOffsetsM?: number[] | null;
+  attribution: string;
 }
 
 export interface RationalOffsetSpanJson {
@@ -248,8 +294,10 @@ export interface SavedProfileJson {
   lapTimeS: number;
   profileNodes: ProfileNodeJson[];
   certificate: CertificateReportJson & { hash: string };
-  /** Discovery metadata, canonical curvature, and optimality output. */
-  v2Representations: V2RepresentationsJson;
+  /** Legacy profiles: discovery metadata, canonical curvature, optimality output. */
+  v2Representations?: V2RepresentationsJson;
+  /** Sampled path, 5 values per sample (x, y, tx, ty, kappa), uniform in arc length. */
+  path?: { pathLengthM: number; samples: number[] };
 }
 
 export interface ProfileNodeJson {
@@ -331,240 +379,6 @@ export interface V2RepresentationsJson {
   curvature: FinalCurvatureRepresentationJson;
   optimality: OptimalityReportJson;
 }
-
-/* ------------------------------------------------------------------ */
-/* Worker protocol (§6.2, §21). Every async message carries the track  */
-/* fingerprint, settings fingerprint, and a monotonically increasing   */
-/* run version; receivers discard stale messages.                      */
-/* ------------------------------------------------------------------ */
-
-export interface MessageEnvelope {
-  runVersion: number;
-  trackFingerprint: string;
-  settingsFingerprint: string;
-}
-
-/** Main -> optimizer worker. */
-export type OptimizerCommand = MessageEnvelope &
-  (
-    | {
-        type: "init";
-        compiledTrack: CompiledTrackJson;
-        vehicle: VehicleSettings;
-        optimizer: OptimizerSettings;
-        /** Atomic STOP flag when cross-origin isolation is available. */
-        stopSignal: SharedArrayBuffer | null;
-      }
-    | {
-        type: "start";
-        seedGenotype: Float64Array | null;
-        checkpoint: ArrayBuffer | null;
-      }
-    | { type: "stop" }
-    | { type: "setCandidateVisibility"; count: number }
-    | { type: "shutdown" }
-  );
-
-/** Optimizer worker -> main. Candidate lines are transferable typed
- * arrays; display updates are capped at 15/s (§6.2). */
-export type OptimizerEvent = MessageEnvelope &
-  (
-    | { type: "ready"; adapterInfo: string; cpuFallback: boolean }
-    | {
-        type: "progress";
-        elapsedMs: number;
-        batches: number;
-        candidates: number;
-        validPercent: number;
-        rejectionCounts: number[]; // 13 entries, §14.5 order
-        provisionalLapTime: number | null;
-        batchLatencyMs: { median: number; p95: number; worst: number };
-        phaseLatencyMs: {
-          generate: number;
-          gpuProxy: number;
-          cpuTruth: number;
-          patternSearch: number;
-          canonicalization: number;
-          bookkeeping: number;
-        };
-        /** Active multi-fidelity level of the hierarchical optimizer. */
-        stage: "fourier" | "spline" | "curvature" | "smoothing";
-        /** Rates are intentionally separate; a proxy is not a certified lap. */
-        throughput: {
-          stationPerSecond: number;
-          proxyPerSecond: number;
-          fullPerSecond: number;
-          curvaturePerSecond: number;
-          certifiedPerSecond: number;
-        };
-      }
-    | {
-        type: "displayCandidates";
-        /** Interleaved x,y polylines; at most candidateVisibility lines. */
-        lines: Float32Array;
-        lineOffsets: Uint32Array;
-      }
-    | {
-        type: "discoverySnapshot";
-        /** One-based completed 30-second interval of discovery. */
-        sequence: number;
-        elapsedMs: number;
-        /** Source binary64 optimizer lap; never shown as a publishable lap. */
-        optimizerLapTime: number;
-        candidateId: number;
-        basis: {
-          fourierModes: number;
-          residualControlCount: number;
-        };
-        corridor: {
-          lower: number;
-          upper: number;
-          betaSafeRad: number;
-          fallback: boolean;
-        };
-        /** Global discovery incumbent followed by at most one archive alternate. */
-        sources: Float64Array[];
-      }
-    | {
-        type: "warning";
-        stage: "curvature";
-        message: string;
-      }
-    | {
-        type: "stopped";
-        checkpoint: ArrayBuffer;
-      }
-    | { type: "deviceLost"; reason: string }
-    | { type: "error"; error: OpError }
-  );
-
-/** Main -> certifier worker. */
-export type CertifierCommand = MessageEnvelope &
-  (
-    | { type: "init" }
-    | { type: "compileTrack"; source: TrackSourceJson }
-    | { type: "validateImportedTrack"; asset: CompiledTrackJson }
-    | {
-        type: "certifyCenterline";
-        compiledTrack: CompiledTrackJson;
-        vehicle: VehicleSettings;
-        provisionalLapTime: number;
-        candidateId: number;
-      }
-    | {
-        type: "certifyCurvature";
-        compiledTrack: CompiledTrackJson;
-        vehicle: VehicleSettings;
-        genotype: Float64Array;
-        representations: V2RepresentationsJson;
-        provisionalLapTime: number;
-        candidateId: number;
-      }
-    | {
-        type: "certifyImportedProfile";
-        compiledTrack: CompiledTrackJson;
-        profile: SavedProfileJson;
-      }
-    | { type: "shutdown" }
-  );
-
-/** Certifier worker -> main. */
-export type CertifierEvent = MessageEnvelope &
-  (
-    | { type: "ready"; wasmVersion: string }
-    | { type: "trackCompiled"; asset: CompiledTrackJson }
-    | {
-        type: "centerlineCertified";
-        candidateId: number;
-        lapTime: number;
-        profileNodes: Float64Array; // packed 7 doubles per node (§20.3 order)
-        edgeCount: number;
-        certificate: CertificateReportJson;
-      }
-    | {
-        type: "curvatureCertified";
-        candidateId: number;
-        genotype: Float64Array;
-        lapTime: number;
-        lineLengthM: number;
-        profileNodes: Float64Array;
-        edgeCount: number;
-        pathSamples: Float64Array;
-        representations: V2RepresentationsJson;
-        certificate: CertificateReportJson;
-      }
-    | {
-        type: "certificationProgress";
-        candidateId: number;
-        completed: number;
-        total: number;
-        label: string;
-      }
-    | { type: "certificationFailed"; candidateId: number; error: OpError }
-    | { type: "profileValidated"; profile: SavedProfileJson }
-    | { type: "error"; error: OpError }
-  );
-
-/** Main -> independent live-presentation worker. */
-export type PresentationCommand = MessageEnvelope &
-  (
-    | {
-        type: "init";
-        compiledTrack: CompiledTrackJson;
-        vehicle: VehicleSettings;
-      }
-    | {
-        type: "prepareLiveProduct";
-        sequence: number;
-        elapsedMs: number;
-        optimizerLapTime: number;
-        candidateId: number;
-        basis: {
-          fourierModes: number;
-          residualControlCount: number;
-        };
-        corridor: {
-          lower: number;
-          upper: number;
-          betaSafeRad: number;
-          fallback: boolean;
-        };
-        sources: Float64Array[];
-      }
-  );
-
-/** Independent live-presentation worker -> main. */
-export type PresentationEvent = MessageEnvelope &
-  (
-    | {
-        type: "presentationProgress";
-        sequence: number;
-        completed: number;
-        total: number;
-        label: string;
-      }
-    | {
-        type: "liveProductCertified";
-        sequence: number;
-        elapsedMs: number;
-        optimizerLapTime: number;
-        candidateId: number;
-        genotype: Float64Array;
-        lapTime: number;
-        lineLengthM: number;
-        profileNodes: Float64Array;
-        edgeCount: number;
-        pathSamples: Float64Array;
-        representations: V2RepresentationsJson;
-        certificate: CertificateReportJson;
-        testedCandidates: number;
-      }
-    | {
-        type: "liveProductRejected";
-        sequence: number;
-        message: string;
-      }
-  );
 
 /* ------------------------------------------------------------------ */
 /* Rendering constants (§15.3, §17.1).                                */

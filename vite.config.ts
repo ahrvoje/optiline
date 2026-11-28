@@ -19,7 +19,6 @@ export default defineConfig({
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
-  assetsInclude: ["**/*.wgsl", "**/*.wasm"],
   server: { headers: isolationHeaders },
   preview: { headers: isolationHeaders },
   build: {

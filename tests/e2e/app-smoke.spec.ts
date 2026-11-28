@@ -1,244 +1,76 @@
 import { expect, test } from "@playwright/test";
 
-test("loads the catalog and keeps primary actions coherent", async ({ page }) => {
+test("loads the catalog, optimizes, saves, and resets", async ({ page }) => {
+  const pageErrors: string[] = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
   await page.goto("/");
 
-  await expect(page.locator(".track-card")).toHaveCount(6);
-  await expect(page.locator("#track-name")).not.toHaveText("—");
-  await expect(page.locator("#engine-status")).toContainText("Certified", {
+  // Six lab tracks and the 25 circuits of the 2026 calendar.
+  await expect(page.locator(".track-card")).toHaveCount(31);
+  await expect(page.locator("#track-name")).toHaveText("Azure Switchback");
+  await expect(page.locator("#engine-status")).toContainText("Verified center baseline", {
     timeout: 30_000,
   });
 
   const play = page.locator("#play-button");
   const save = page.locator("#save-button");
+  const optimize = page.locator("#optimize-button");
   await expect(play).toBeEnabled();
   await expect(save).toBeDisabled();
-  await expect(page.locator("#optimize-button")).toBeEnabled();
-  await expect(page.locator("#optimize-button")).toHaveText("OPTIMIZE");
-  await expect(page.locator("#setting-run-mode")).toBeVisible();
-  await expect(page.locator("#setting-run-mode")).toHaveValue("random");
-  await expect(page.locator("#run-duration-select")).toHaveCount(0);
-  await expect(page.locator("#setting-vMaxMps")).toHaveValue("330");
-  await expect(page.locator("#setting-vMaxMps")).toHaveAttribute("min", "3.6");
-  await expect(page.locator("#setting-vMaxMps")).toHaveAttribute("step", "1");
+  await expect(optimize).toBeEnabled();
+  await expect(optimize).toHaveText("OPTIMIZE");
+  await expect(page.locator("#settings-grid .setting")).toHaveCount(13);
+  await expect(page.locator("#setting-vMaxMps")).toHaveValue("351");
+  await expect(page.locator("#setting-powerKw")).toHaveValue("553");
   await expect(page.locator("#setting-safetyMarginM")).toHaveCount(0);
-  await expect(page.locator("#setting-vMaxMps + span")).toHaveText("km/h");
-  const unitStyle = await page.locator("#setting-vMaxMps + span").evaluate(unit => ({
-    color: getComputedStyle(unit).color,
-    fontSizePx: Number.parseFloat(getComputedStyle(unit).fontSize),
-  }));
-  expect(unitStyle.color).toBe("rgb(245, 247, 250)");
-  expect(unitStyle.fontSizePx).toBeGreaterThanOrEqual(11);
+  await expect(page.locator(".chart-axis-label")).toHaveCount(5);
+
+  // A setting change checks the center line again.
   await page.locator("#setting-vMaxMps").hover();
   await page.mouse.wheel(0, -100);
-  await expect(page.locator("#setting-vMaxMps")).toHaveValue("331");
+  await expect(page.locator("#setting-vMaxMps")).toHaveValue("352");
   await page.locator("#setting-vMaxMps").fill("330");
   await page.locator("#setting-vMaxMps").press("Tab");
-  await expect(page.locator("#engine-status")).toContainText("Certified", { timeout: 30_000 });
-  await page.locator("#setting-airDensity").hover();
-  await page.mouse.wheel(0, -100);
-  await expect(page.locator("#setting-airDensity")).toHaveValue("1.23");
-  await page.mouse.wheel(0, 100);
-  await expect(page.locator("#setting-airDensity")).toHaveValue("1.225");
-  await expect(page.locator("#settings-grid .setting")).toHaveCount(13);
-  await expect(page.locator("#setting-background-execution")).toHaveCount(0);
-  await expect(page.locator(".chart-panel h2")).toHaveCount(0);
-  await expect(page.locator(".chart-axis-label")).toHaveCount(5);
-  await expect(page.locator(".chart-series-label")).toHaveCount(5);
-  await expect(page.locator("#profile-labels")).not.toContainText("Lim");
-  const chartGeometry = await page.locator(".chart-panel").evaluate(panel => ({
-    headerHeight: panel.querySelector(".chart-head")!.getBoundingClientRect().height,
-    canvasHeight: panel.querySelector("canvas")!.getBoundingClientRect().height,
-  }));
-  expect(chartGeometry.headerHeight).toBe(28);
-  expect(chartGeometry.canvasHeight).toBeGreaterThan(250);
-  const settingLayout = await page.locator("#settings-grid .setting").first().evaluate(row => {
-    const equation = row.querySelector<HTMLElement>(".setting-equation")!;
-    const comment = row.querySelector<HTMLElement>(".setting-comment")!;
-    return {
-      equationFontPx: Number.parseFloat(getComputedStyle(equation.querySelector(".formula")!).fontSize),
-      commentFontPx: Number.parseFloat(getComputedStyle(comment).fontSize),
-      commentStartsWithDash: comment.textContent?.startsWith(" — ") ?? false,
-    };
-  });
-  expect(settingLayout.equationFontPx).toBeGreaterThanOrEqual(16);
-  expect(settingLayout.commentFontPx).toBeGreaterThanOrEqual(9);
-  expect(settingLayout.commentStartsWithDash).toBe(true);
-  const constraintBars = await page.locator("#settings-grid").evaluate(grid => {
-    const row = (id: string) => grid.querySelector<HTMLInputElement>(`#${id}`)!
-      .closest<HTMLElement>(".setting")!;
-    const inspect = (element: HTMLElement) => ({
-      color: getComputedStyle(element).getPropertyValue("--constraint-color").trim(),
-      domain: element.dataset.constraintDomain,
-      start: element.classList.contains("constraint-domain-start"),
-      stripTop: getComputedStyle(element, "::before").top,
-      stripWidth: getComputedStyle(element, "::before").width,
-    });
-    return {
-      length: inspect(row("setting-lengthM")),
-      width: inspect(row("setting-widthM")),
-      acceleration: inspect(row("setting-axPlus0")),
-    };
-  });
-  expect(constraintBars.length).toEqual({
-    color: "#32d7ff", domain: "containment", start: true, stripTop: "4px", stripWidth: "8px",
-  });
-  expect(constraintBars.width).toEqual({
-    color: "#32d7ff", domain: "containment", start: false, stripTop: "0px", stripWidth: "8px",
-  });
-  expect(constraintBars.acceleration).toEqual({
-    color: "#f5f7fa", domain: "acceleration", start: true, stripTop: "4px", stripWidth: "8px",
-  });
-  const formulaAlignment = await page.locator("#settings-grid .setting").first().evaluate(row => {
-    const editor = row.querySelector<HTMLElement>(".input-wrap")!.getBoundingClientRect();
-    const formula = row.querySelector<HTMLElement>(".formula")!.getBoundingClientRect();
-    return (formula.top + formula.height / 2) - (editor.top + editor.height / 2);
-  });
-  expect(Math.abs(formulaAlignment)).toBeLessThanOrEqual(2);
-  const formulaRows = await page.locator("#settings-grid .setting").evaluateAll(rows => rows.map(row => {
-    const equation = row.querySelector<HTMLElement>(".setting-equation")!;
-    const formula = row.querySelector<HTMLElement>(".formula")!;
-    return {
-      whiteSpace: getComputedStyle(formula).whiteSpace,
-      fitsColumn: formula.scrollWidth <= equation.clientWidth + 1,
-    };
-  }));
-  expect(formulaRows.every(row => row.whiteSpace === "nowrap" && row.fitsColumn)).toBe(true);
-  const brakingDescriptionLines = await page.locator("#setting-axMinus0").evaluate(input => {
-    const description = input.closest(".setting")!.querySelector<HTMLElement>(".setting-comment")!;
-    const style = getComputedStyle(description);
-    return description.getBoundingClientRect().height / Number.parseFloat(style.lineHeight);
-  });
-  expect(brakingDescriptionLines).toBeLessThanOrEqual(1.1);
-  await page.locator("#setting-run-mode").selectOption("deterministic");
-  await expect(page.locator("#setting-run-mode")).toHaveValue("deterministic");
-
-  const trackBox = await page.locator("#track-canvas").boundingBox();
-  const chartBox = await page.locator("#profile-canvas").boundingBox();
-  expect(trackBox).not.toBeNull();
-  expect(chartBox).not.toBeNull();
-  expect(chartBox!.width).toBeGreaterThan(trackBox!.width * 1.5);
-  expect(chartBox!.width).toBeGreaterThan(1_300);
-
-  await page.locator("#profile-axis-select").selectOption("distance");
-  await page.mouse.move(chartBox!.x + chartBox!.width * 0.55, chartBox!.y + 100);
-  const statusBeforeMark = await page.locator("#engine-status").textContent();
-  await page.mouse.down();
-  await page.mouse.move(chartBox!.x + chartBox!.width * 0.72, chartBox!.y + 100, { steps: 8 });
-  await page.mouse.move(chartBox!.x + chartBox!.width * 0.82, chartBox!.y + 100, { steps: 8 });
-  await page.mouse.up();
-  expect(await page.locator("#engine-status").textContent()).toBe(statusBeforeMark);
+  await expect(page.locator("#engine-status")).toContainText("Verified center baseline", { timeout: 30_000 });
+  const baselineLap = Number.parseFloat((await page.locator("#lap-time").textContent())!);
 
   await play.click();
   await expect(play).toContainText("PAUSE");
-  await page.locator("#zoom-button").click();
-  await expect(page.locator("#zoom-button")).toHaveAttribute("aria-pressed", "true");
+  await play.click();
 
-  await page.locator("#setting-massKg").fill("500");
-  await page.locator("#setting-massKg").press("Tab");
-  await expect(page.locator("#optimize-button")).toBeEnabled();
-  await page.locator("#optimize-button").click();
-  await expect(page.locator("#optimize-button")).toHaveText("STOP");
-  await expect(page.locator("#setting-massKg")).toBeDisabled();
-  await expect(page.locator("#setting-run-mode")).toBeDisabled();
-  await expect(page.locator("#reset-button")).toBeDisabled();
-  const guardedMass = await page.locator("#setting-massKg").evaluate(input => {
-    (input as HTMLInputElement).value = "700";
-    input.dispatchEvent(new Event("change", { bubbles: true }));
-    return (input as HTMLInputElement).value;
-  });
-  expect(guardedMass).toBe("500");
-  await expect(page.locator("#optimize-button")).toHaveText("STOP");
-  await expect(page.locator("#work-overlay")).toContainText("OPTIMIZING");
-  await expect(page.locator("#work-overlay")).toBeVisible();
-  await expect(page.locator(".validation-progress")).toBeHidden();
-  const runningNotice = await page.locator("#work-overlay").evaluate(notice => {
-    const box = notice.getBoundingClientRect();
-    const topbar = notice.closest(".topbar")!.getBoundingClientRect();
-    const labelStyle = getComputedStyle(notice.querySelector("span")!);
-    return {
-      containedByTopbar: box.top >= topbar.top && box.bottom <= topbar.bottom,
-      fontSize: Number.parseFloat(labelStyle.fontSize),
-      fontWeight: Number(labelStyle.fontWeight),
-      animationName: labelStyle.animationName,
-      stopAnimationName: getComputedStyle(
-        document.querySelector("#optimize-button")!,
-      ).animationName,
-    };
-  });
-  expect(runningNotice.containedByTopbar).toBe(true);
-  expect(runningNotice.fontSize).toBeGreaterThanOrEqual(16);
-  expect(runningNotice.fontWeight).toBeGreaterThanOrEqual(800);
-  expect(runningNotice.animationName).toBe("none");
-  expect(runningNotice.stopAnimationName).toContain("stop-blink");
-  await expect(play).toBeEnabled();
-  // Wait for one complete GPU/CPU island generation. This validates the
-  // optimizer shader and its storage-buffer contract, not only worker startup.
-  await expect(page.locator("#candidate-count")).not.toHaveText("0", { timeout: 30_000 });
-  await expect(page.locator("#station-rate")).not.toHaveText("—");
-  await expect(page.locator("#engine-status")).toContainText("GPU");
-  await expect(page.locator("#optimization-time")).not.toHaveText("—");
-  const candidatesBeforeBackground = Number(
-    await page.locator("#candidate-count").getAttribute("data-total-candidates"),
-  );
-  const foreground = await page.context().newPage();
-  await foreground.goto("about:blank");
-  await foreground.bringToFront();
-  await expect.poll(async () => Number(
-    await page.locator("#candidate-count").getAttribute("data-total-candidates"),
-  ), { timeout: 15_000 }).toBeGreaterThan(candidatesBeforeBackground);
-  await foreground.close();
-  await page.bringToFront();
-  await expect(page.locator("#engine-status")).toContainText("certified live", {
-    timeout: 180_000,
-  });
-  const stoppedUi = await page.locator("#optimize-button").evaluate(button => {
-    (button as HTMLButtonElement).click();
-    const overlay = document.querySelector<HTMLElement>("#work-overlay")!;
-    return {
-      hidden: overlay.hidden,
-      text: overlay.querySelector("span")?.textContent,
-      validating: overlay.classList.contains("validating"),
-    };
-  });
-  expect(stoppedUi.hidden).toBe(false);
-  expect(stoppedUi.validating).toBe(false);
-  expect(stoppedUi.text).toBe("STOPPING");
-  await expect(page.locator(".validation-progress")).toBeHidden();
-  await expect(page.locator("#engine-status")).toContainText(
-    "retaining displayed certified trajectory",
-  );
-  await expect(page.locator("#engine-status")).toContainText("Stopped", { timeout: 30_000 });
-  await expect(page.locator("#work-overlay")).toBeHidden({ timeout: 90_000 });
-  await expect(page.locator("#setting-massKg")).toBeEnabled();
-  await expect(page.locator("#setting-run-mode")).toBeEnabled();
-  await expect(page.locator("#reset-button")).toBeEnabled();
+  await optimize.click();
+  await expect(page.locator("#engine-status")).toContainText("Verified optimum", { timeout: 30_000 });
+  await expect(optimize).toHaveText("OPTIMIZE");
+  const optimalLap = Number.parseFloat((await page.locator("#lap-time").textContent())!);
+  expect(optimalLap).toBeLessThan(0.95 * baselineLap);
+  await expect(page.locator("#station-rate")).toHaveText(/^\d+$/);
+  await expect(page.locator("#optimization-time")).toHaveText(/s$/);
+
   await expect(save).toBeEnabled();
   await save.click();
   await expect(page.locator("#saved-count")).toHaveText("1");
   await expect(page.locator("#saved-list .saved-item")).toHaveCount(1);
-  const savedFocus = await page.locator("#focus-select option").nth(1).getAttribute("value");
+  // The saved profiles are the last choices of the list, after the lines of the analysis.
+  const savedFocus = await page.locator('#focus-select option:not([value="current"])').last().getAttribute("value");
   expect(savedFocus).not.toBeNull();
   await page.locator("#focus-select").selectOption(savedFocus!);
   await expect(page.locator("#profile-canvas")).toHaveAttribute("data-focus-trajectory", savedFocus!);
+  // A saved profile survives a reload.
+  await page.reload();
+  await expect(page.locator("#saved-count")).toHaveText("1");
   await page.locator("#saved-list .delete-profile").click();
   await expect(page.locator("#saved-count")).toHaveText("0");
 
-  // A completed run must never poison the next worker initialization.
-  await page.locator("#optimize-button").click();
-  await expect(page.locator("#optimize-button")).toHaveText("STOP");
-  await expect(play).toBeEnabled();
-  await expect(page.locator("#engine-status")).not.toContainText("undefined");
-  await page.locator("#optimize-button").click();
-  await expect(page.locator("#engine-status")).toContainText("Stopped", { timeout: 30_000 });
-  await expect(page.locator("#work-overlay")).toBeHidden({ timeout: 90_000 });
+  // Silver Delta: the former population search reached a certified 26.493 s in 263 s.
+  await page.locator(".track-card", { hasText: "Silver Delta" }).click();
+  await expect(page.locator("#engine-status")).toContainText("Verified center baseline", { timeout: 30_000 });
+  await optimize.click();
+  await expect(page.locator("#engine-status")).toContainText("Verified optimum", { timeout: 30_000 });
+  expect(Number.parseFloat((await page.locator("#lap-time").textContent())!)).toBeLessThan(25.0);
+  expect(Number.parseFloat((await page.locator("#optimization-time").textContent())!)).toBeLessThan(10);
 
   await page.locator("#reset-button").click();
-  await expect(page.locator("#setting-massKg")).toHaveValue("900");
-  await expect(page.locator("#optimization-time")).toHaveText("—");
-  await expect(page.locator("#setting-safetyMarginM")).toHaveCount(0);
-  await expect(page.locator("#setting-run-mode")).toHaveValue("random");
-  await page.locator("#setting-massKg").hover();
-  await page.mouse.wheel(0, -100);
-  await expect(page.locator("#setting-massKg")).toHaveValue("910");
+  await expect(page.locator("#engine-status")).toContainText("Verified center baseline", { timeout: 30_000 });
+  await expect(save).toBeDisabled();
+  expect(pageErrors).toEqual([]);
 });

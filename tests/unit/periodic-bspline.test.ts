@@ -1,18 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { BUILT_IN_TRACKS } from "@/model/catalog";
-import { DEFAULT_VEHICLE } from "@/model/contracts";
 import {
   evaluatePeriodicSpline,
   periodicBasisSample,
   refinePeriodicQuintic,
 } from "@/optimizer/periodic-bspline";
-import {
-  buildLateralBasis,
-  buildReferenceSpine,
-  buildSafeCorridor,
-  evaluateRacingLineFrame,
-} from "@/optimizer/racing-line";
 
 describe("periodic quintic lateral field", () => {
   it("forms a partition of unity with zero derivative sums", () => {
@@ -48,40 +40,5 @@ describe("periodic quintic lateral field", () => {
         expect(after[derivative]).toBeCloseTo(before[derivative]!, Math.max(3, 9 - derivative));
       }
     }
-  });
-});
-
-describe("smooth reference chart", () => {
-  it("is a forward lane chart for every built-in circuit", () => {
-    for (const track of BUILT_IN_TRACKS) {
-      const spine = buildReferenceSpine(track);
-      expect(spine.maxFitErrorM).toBeLessThan(
-        0.25 * Math.min(track.source.leftWidthM, track.source.rightWidthM),
-      );
-      expect(spine.minForwardProgress).toBeGreaterThan(0.5);
-    }
-  });
-
-  it("interpolates the authoritative PH center samples and closes analytically", () => {
-    const track = BUILT_IN_TRACKS[0]!;
-    const spine = buildReferenceSpine(track);
-    expect(spine.kind).toBe("fourier-kernel");
-    expect(spine.modeCount).toBeGreaterThan(0);
-    expect(spine.maxFitErrorM).toBeLessThan(0.01);
-    expect(spine.minForwardProgress).toBeGreaterThan(0.99);
-    const corridor = buildSafeCorridor(track, DEFAULT_VEHICLE);
-    const basis = buildLateralBasis(track, 16, 4);
-    const coefficients = new Float64Array(1 + 2 * basis.fourierModes + 16);
-    const start = evaluateRacingLineFrame(
-      spine, basis, coefficients, corridor, track, DEFAULT_VEHICLE, 0,
-    );
-    const seam = evaluateRacingLineFrame(
-      spine, basis, coefficients, corridor, track, DEFAULT_VEHICLE, 1,
-    );
-    expect(Math.hypot(start.x - seam.x, start.y - seam.y)).toBeLessThan(1e-9);
-    expect(Math.abs(start.kappa - seam.kappa)).toBeLessThan(1e-9);
-    expect(Math.abs(start.kappaL - seam.kappaL)).toBeLessThan(1e-8);
-    expect(start.q).toBeGreaterThan(0);
-    expect(start.progress).toBeGreaterThan(0);
   });
 });

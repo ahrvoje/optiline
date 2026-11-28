@@ -1,0 +1,132 @@
+{
+ "id": "baku",
+ "name": "Baku City Circuit",
+ "grandPrix": "Azerbaijan Grand Prix",
+ "country": "Azerbaijan",
+ "round": 15,
+ "officialLengthM": 6003,
+ "measuredLengthM": 5968.3,
+ "turns": 20,
+ "kerbAllowanceM": 0,
+ "kerbNote": "Lined with walls: no usable kerb beyond the track edge.",
+ "direction": "counterclockwise",
+ "geometrySource": "OpenStreetMap ways (downloaded 2026-11-26 through Overpass), chosen by map-matching the F1 timing reference lap (MultiViewer circuit 144 year 2026; rigid fit, free-scale diagnostic 0.9995). Way ids in driving order: 766787796, 1168829203, 1329392228, 1168829202, 25402777, 1558829712, 1558829713, 165695131, 1570371147, 1415063177, 1415075088, 1415063178, 1415075090, 1558832743, 1558832741, 1558832740, 182645384, 177431273, 1558832742, 1558832738, 1548322891, 1548322892, 1548322893, 1548322894, 1415085013, 1415085014, 290633714, 167173315, 1413965638, 1558837058, 1069034735, 639403533, 1558839567, 476752809, 1279858618, 926192527, 476752810, 1050381554, 167173308, 1050381555, 500527621, 338326554, 822375070, 249018354, 1558855504, 1558855505, 131835265, 323377758, 1555062568, 179238852, 766787796. Related OSM relations: 11266687.",
+ "licence": "ODbL 1.0, © OpenStreetMap contributors",
+ "widthNote": "Sourced: maximum 13 m, minimum 7.6 m 'where it winds through the historic centre' (RaceFans track information; Wikipedia: 'narrow 7.6 m uphill section'). Applied: 7.6 m from 30 m before turn 8 to 30 m after turn 10 (the turn numbers of the narrow section are my ASSUMPTION); 13 m on the main straight (placing the 13 m maximum there is my ASSUMPTION); elsewhere no figure, default 11 m. Half of the width on each side; transitions smoothed over about 50 m.",
+ "raceHeld2026": true,
+ "pole2026": {
+  "timeS": 102.526,
+  "driver": "George RUSSELL",
+  "wet": false,
+  "note": "Fastest lap of the 2026 Qualifying session (OpenF1 session_key 11373, driver 63, lap 25); not checked against the official pole or grid penalties. OpenF1 weather: rainfall flag set in 0 of 81 samples of the session."
+ },
+ "corners": [
+  {
+   "number": 1,
+   "distanceM": 298.5,
+   "name": ""
+  },
+  {
+   "number": 2,
+   "distanceM": 643.5,
+   "name": ""
+  },
+  {
+   "number": 3,
+   "distanceM": 1505.4,
+   "name": ""
+  },
+  {
+   "number": 4,
+   "distanceM": 1727.4,
+   "name": ""
+  },
+  {
+   "number": 5,
+   "distanceM": 2062.4,
+   "name": ""
+  },
+  {
+   "number": 6,
+   "distanceM": 2119.4,
+   "name": ""
+  },
+  {
+   "number": 7,
+   "distanceM": 2503.4,
+   "name": ""
+  },
+  {
+   "number": 8,
+   "distanceM": 2697.4,
+   "name": ""
+  },
+  {
+   "number": 9,
+   "distanceM": 2724.4,
+   "name": ""
+  },
+  {
+   "number": 10,
+   "distanceM": 2757.4,
+   "name": ""
+  },
+  {
+   "number": 11,
+   "distanceM": 2803.4,
+   "name": ""
+  },
+  {
+   "number": 12,
+   "distanceM": 2867.4,
+   "name": ""
+  },
+  {
+   "number": 13,
+   "distanceM": 3270.4,
+   "name": ""
+  },
+  {
+   "number": 14,
+   "distanceM": 3499.3,
+   "name": ""
+  },
+  {
+   "number": 15,
+   "distanceM": 3721.3,
+   "name": ""
+  },
+  {
+   "number": 16,
+   "distanceM": 4083.3,
+   "name": ""
+  },
+  {
+   "number": 17,
+   "distanceM": 4272.3,
+   "name": ""
+  },
+  {
+   "number": 18,
+   "distanceM": 4512.3,
+   "name": ""
+  },
+  {
+   "number": 19,
+   "distanceM": 4668.3,
+   "name": ""
+  },
+  {
+   "number": 20,
+   "distanceM": 4981.3,
+   "name": ""
+  }
+ ],
+ "weakSections": [
+  "s 272-327 m (near turn 1): track corridor set up to 1.6 m to the left of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 2707-2762 m (near turn 8): track corridor set up to 1.6 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 2787-2837 m (near turn 11): track corridor set up to 1.1 m to the right of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)",
+  "s 4412-4497 m (near turn 18): track corridor set up to 2.7 m to the left of the OSM line (unequal right/left widths, total width kept; where the offset is larger than half the width minus 1.5 m the line itself was moved by the rest) because the racing line was outside the assumed width there (OSM way not on the track axis, or the track is wider than assumed)"
+ ],
+ "notes": "Local frame: x east, y north, origin lat 40.368983 lon 49.840901. First point = start of the MultiViewer reference lap (timing line). Per-way centripetal Catmull-Rom, Gaussian smoothing 3 m, more smoothing where the radius would fall below 8 m within 45 m of an official turn (sharp OSM junctions) or below 35 m elsewhere (joins between OSM ways), resampled 2-6 m. Turn distances = MultiViewer turn markers projected on the centerline. Where the racing-line median of the fast laps was nearer than 1 m to an assumed edge, the corridor was moved sideways with unequal right/left widths (see weakSections); the line itself stays on the OSM way. Checks: length -0.58 % against official, self-crossings 0, minimum radius 8.5 m near turn 7."
+}

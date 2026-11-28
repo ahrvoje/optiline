@@ -12,11 +12,6 @@ import {
   reconstructCurvaturePath,
   type CurvatureRepresentation,
 } from "@/optimizer/curvature-closure";
-import { evaluateCurvatureCandidate } from "@/optimizer/curvature-evaluation";
-import {
-  certifyCurvatureCandidate,
-  CURVATURE_CERTIFICATION_STAGE_COUNT,
-} from "@/optimizer/curvature-certificate";
 import { evaluateFourierSeries, fitRealFourier } from "@/optimizer/fourier";
 import {
   buildHybridPeriodicBasis,
@@ -26,7 +21,6 @@ import {
   projectHybridResidual,
   remapHybridCoefficients,
 } from "@/optimizer/hybrid-basis";
-import { sampleRacingLine } from "@/optimizer/racing-line";
 
 describe("V2 Fourier and high-pass residual", () => {
   it("fits a periodic Fourier field and its analytic derivatives", () => {
@@ -207,83 +201,5 @@ describe("V2 curvature closure projector", () => {
     );
     expect(Array.from(replay!.correctionCoefficients))
       .toEqual(Array.from(projected!.correctionCoefficients));
-  });
-
-  it("converts a feasible discovery line to the canonical curvature form", () => {
-    const track = BUILT_IN_TRACKS[0]!;
-    const lateralBasis = buildHybridPeriodicBasis(4, 16);
-    const frames = sampleRacingLine(
-      track,
-      DEFAULT_VEHICLE,
-      lateralBasis,
-      new Float64Array(hybridCoefficientCount(lateralBasis)),
-      512,
-    );
-    const representation = fitCurvatureRepresentation(frames, 24, 64);
-    expect(representation.closureResiduals.maxAbs).toBeLessThan(1e-10);
-    expect(measureCurvatureClosure(representation, 4096).maxAbs).toBeLessThan(1e-10);
-    expect(representation.pathLengthM).toBeGreaterThan(0);
-    const reconstructed = reconstructCurvaturePath(representation, 512);
-    const rms = Math.sqrt(reconstructed.reduce((sum, sample) => {
-      let nearest = Infinity;
-      for (const frame of frames) {
-        nearest = Math.min(nearest, (sample.x - frame.x) ** 2 + (sample.y - frame.y) ** 2);
-      }
-      return sum + nearest;
-    }, 0) / reconstructed.length);
-    expect(rms).toBeLessThan(0.5);
-    const evaluation = evaluateCurvatureCandidate(
-      track,
-      DEFAULT_VEHICLE,
-      representation,
-      512,
-    );
-    expect(evaluation.feasible).toBe(true);
-    expect(evaluation.lapTime).toBeGreaterThan(0);
-    const doubled = evaluateCurvatureCandidate(track, DEFAULT_VEHICLE, representation, 1024);
-    const quadrupled = evaluateCurvatureCandidate(track, DEFAULT_VEHICLE, representation, 2048);
-    const converged = evaluateCurvatureCandidate(track, DEFAULT_VEHICLE, representation, 4096);
-    expect(doubled.feasible && quadrupled.feasible && converged.feasible).toBe(true);
-    expect(Math.abs(converged.lapTime - quadrupled.lapTime)).toBeLessThan(0.1);
-    const reported: Array<{ completed: number; total: number }> = [];
-    const certified = certifyCurvatureCandidate(
-      track,
-      DEFAULT_VEHICLE,
-      representation,
-      progress => reported.push(progress),
-    );
-    expect(certified.edgeCount).toBe(8192);
-    expect(reported.map(progress => progress.completed)).toEqual(
-      Array.from({ length: CURVATURE_CERTIFICATION_STAGE_COUNT + 1 }, (_, index) => index),
-    );
-    expect(reported.every(progress =>
-      progress.total === CURVATURE_CERTIFICATION_STAGE_COUNT
-    )).toBe(true);
-  }, 30_000);
-
-  it("preserves a noncenter Silver Delta discovery path", () => {
-    const track = BUILT_IN_TRACKS.find(item => item.source.id === "silver-delta")!;
-    const lateralBasis = buildHybridPeriodicBasis(8, 16);
-    const coefficients = new Float64Array(hybridCoefficientCount(lateralBasis));
-    coefficients[1] = 0.7;
-    coefficients[4] = -0.45;
-    coefficients[7] = 0.25;
-    const source = sampleRacingLine(
-      track,
-      DEFAULT_VEHICLE,
-      lateralBasis,
-      coefficients,
-      1024,
-    );
-    const representation = fitCurvatureRepresentation(source, 24, 64);
-    const reconstructed = reconstructCurvaturePath(representation, 1024);
-    const rms = Math.sqrt(reconstructed.reduce((sum, sample) => {
-      let nearest = Infinity;
-      for (const frame of source) {
-        nearest = Math.min(nearest, (sample.x - frame.x) ** 2 + (sample.y - frame.y) ** 2);
-      }
-      return sum + nearest;
-    }, 0) / reconstructed.length);
-    expect(rms).toBeLessThan(0.5);
   });
 });

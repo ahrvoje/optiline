@@ -58,6 +58,36 @@ export interface RenderScene {
   workLabel: "OPTIMIZING" | "VALIDATING" | null;
   /** Editable custom-track guide nodes, rendered above the track. */
   editNodes: [number, number][] | null;
+  /** Analysis overlay; null hides it. */
+  zones: ZoneOverlay | null;
+  secondaryLine: CurvatureLineSpec | null;
+  attackerLine: CurvatureLineSpec | null;
+  /** Driven line of a real lap as interleaved x,y points; null if the track has none. It is drawn only if visible. */
+  realLine: { pts: Float32Array; visible: boolean } | null;
+}
+
+/** A world-space band drawn as one translucent stroke along a polyline. */
+export interface ZoneBand {
+  /** Interleaved x,y points. */
+  pts: Float32Array;
+  widthM: number;
+}
+
+export interface ZoneOverlay {
+  /** Track corner regions (blue), full track width. */
+  corners: ZoneBand[];
+  /**
+   * Track segments where the overtake analysis found a chance (magenta), full
+   * track width: the side-by-side zone of each such corner. `clear` separates
+   * a clear chance from a marginal one.
+   */
+  opportunities: { band: ZoneBand; clear: boolean }[];
+  /** Braking intervals of the primary (red) and secondary (orange) line. */
+  primaryBraking: ZoneBand[];
+  secondaryBraking: ZoneBand[];
+  /** Short lines across the track, for example the squeeze point. */
+  markers: { pts: [number, number, number, number]; color: string }[];
+  labels: { x: number; y: number; text: string; selected: boolean }[];
 }
 
 export interface TrackRenderer {
@@ -81,6 +111,10 @@ export function emptyScene(): RenderScene {
     labels: [],
     workLabel: null,
     editNodes: null,
+    zones: null,
+    secondaryLine: null,
+    attackerLine: null,
+    realLine: null,
   };
 }
 

@@ -1,0 +1,98 @@
+{
+  "id": "sakhir",
+  "name": "Bahrain International Circuit",
+  "grandPrix": "Bahrain Grand Prix",
+  "country": "Bahrain",
+  "round": null,
+  "officialLengthM": 5412,
+  "measuredLengthM": 5405.7,
+  "turns": 15,
+  "direction": "clockwise",
+  "geometrySource": "TUMFTM racetrack-database, tracks/Sakhir.csv (https://github.com/TUMFTM/racetrack-database); point order rotated to the timing line, coordinates and widths unchanged",
+  "licence": "LGPL-3.0",
+  "widthNote": "w_tr_right_m / w_tr_left_m are the TUMFTM values (distance from centerline to the right / left track edge in driving direction), copied without change. They are not re-measured for 2026; kerbs, run-off and track-limit lines are not included.",
+  "raceHeld2026": false,
+  "pole2026": null,
+  "corners": [
+    {
+      "number": 1,
+      "distanceM": 716.5,
+      "name": ""
+    },
+    {
+      "number": 2,
+      "distanceM": 816.0,
+      "name": ""
+    },
+    {
+      "number": 3,
+      "distanceM": 928.3,
+      "name": ""
+    },
+    {
+      "number": 4,
+      "distanceM": 1521.7,
+      "name": ""
+    },
+    {
+      "number": 5,
+      "distanceM": 1788.0,
+      "name": ""
+    },
+    {
+      "number": 6,
+      "distanceM": 1887.5,
+      "name": ""
+    },
+    {
+      "number": 7,
+      "distanceM": 1980.2,
+      "name": ""
+    },
+    {
+      "number": 8,
+      "distanceM": 2237.4,
+      "name": ""
+    },
+    {
+      "number": 9,
+      "distanceM": 2601.4,
+      "name": ""
+    },
+    {
+      "number": 10,
+      "distanceM": 2695.5,
+      "name": ""
+    },
+    {
+      "number": 11,
+      "distanceM": 3477.5,
+      "name": ""
+    },
+    {
+      "number": 12,
+      "distanceM": 3874.0,
+      "name": ""
+    },
+    {
+      "number": 13,
+      "distanceM": 4088.7,
+      "name": ""
+    },
+    {
+      "number": 14,
+      "distanceM": 4908.2,
+      "name": ""
+    },
+    {
+      "number": 15,
+      "distanceM": 4990.8,
+      "name": ""
+    }
+  ],
+  "weakSections": [
+    "Layout and start line are checked against a 2022 reference lap only (no 2026 race).",
+    "Start/finish straight: timing line position is known to about +-20 m only."
+  ],
+  "notes": "Corner distances: turn markers of the MultiViewer/F1 timing map (data year 2022) projected onto this centerline after a similarity fit of the map's reference lap (fit RMS 3.1 m). Markers are label positions near the apex, accuracy about 20 m. No 2026 Qualifying session: the 2026 Bahrain Grand Prix at Sakhir (OpenF1 meeting 1282) was cancelled; OpenF1 has no laps for it. Layout check: only the 2022 reference lap of the F1 timing map is available (fit RMS 3.1 m, no mirror, same order). No 2026 running data for this layout was used. Start line: the estimated timing line is +29.6 m along the centerline from TUMFTM point 0 (first point of the MultiViewer 2022 reference lap (no 2026 running data used)); the point order is rotated by 6 points (+30.0 m) so the first point is the nearest centerline point. Estimated uncertainty of the timing line: 20 m. The 2026 Bahrain Grand Prix at this circuit (planned 10-12 April 2026) was cancelled; the race named Bahrain Grand Prix ran at Sepang on 4 October 2026. 2026 pre-season tests ran here (OpenF1 meetings 1304, 1305). Round: none; the race was cancelled (it was round 4 of the first calendar). officialLengthM is the published F1 lap length from memory of the F1/FIA figures; not downloaded in this run."
+}

@@ -1,0 +1,102 @@
+{
+ "id": "lusail",
+ "name": "Lusail International Circuit",
+ "grandPrix": "Qatar Grand Prix",
+ "country": "Qatar",
+ "round": 22,
+ "officialLengthM": 5419,
+ "measuredLengthM": 5418.4,
+ "turns": 16,
+ "direction": "clockwise",
+ "geometrySource": "OpenStreetMap, relation 21297662; ways in driving order from the timing line: 1553605580, 152483595. Extract of 2026-11-26 (Overpass API). Way centerlines chained, centripetal Catmull-Rom spline, 3 m Gaussian smoothing, resampled at 2-6 m. Local frame: equirectangular on WGS84, origin lat 25.48850, lon 51.45350.",
+ "licence": "ODbL 1.0, © OpenStreetMap contributors",
+ "widthNote": "12 m (6.0 m each side), constant: 'Total Width 12m / 39.37ft' on the motogp.com circuit specification page for Lusail. That page still shows the 5.38 km motorcycle length, so the figure may predate the 2023 rebuild. No sourced local values.",
+ "raceHeld2026": null,
+ "pole2026": null,
+ "corners": [
+  {
+   "number": 1,
+   "distanceM": 800.5,
+   "name": ""
+  },
+  {
+   "number": 2,
+   "distanceM": 1091.6,
+   "name": ""
+  },
+  {
+   "number": 3,
+   "distanceM": 1314.1,
+   "name": ""
+  },
+  {
+   "number": 4,
+   "distanceM": 1736.3,
+   "name": ""
+  },
+  {
+   "number": 5,
+   "distanceM": 1895.4,
+   "name": ""
+  },
+  {
+   "number": 6,
+   "distanceM": 2212.5,
+   "name": ""
+  },
+  {
+   "number": 7,
+   "distanceM": 2610.8,
+   "name": ""
+  },
+  {
+   "number": 8,
+   "distanceM": 2802.5,
+   "name": ""
+  },
+  {
+   "number": 9,
+   "distanceM": 2925.3,
+   "name": ""
+  },
+  {
+   "number": 10,
+   "distanceM": 3159.7,
+   "name": ""
+  },
+  {
+   "number": 11,
+   "distanceM": 3475.4,
+   "name": ""
+  },
+  {
+   "number": 12,
+   "distanceM": 3783.2,
+   "name": ""
+  },
+  {
+   "number": 13,
+   "distanceM": 3985.9,
+   "name": ""
+  },
+  {
+   "number": 14,
+   "distanceM": 4188.9,
+   "name": ""
+  },
+  {
+   "number": 15,
+   "distanceM": 4485.1,
+   "name": ""
+  },
+  {
+   "number": 16,
+   "distanceM": 4964.1,
+   "name": ""
+  }
+ ],
+ "weakSections": [
+  "s 717 m: curvature peak (radius below 100 m) more than 80 m from any official turn marker; either the entry or exit of a long turn or an OSM mapping kink."
+ ],
+ "notes": "Way choice, driving direction, timing-line position and turn positions come from the MultiViewer circuit data (circuit_key 150, reference lap of 2023) fitted rigidly to the OSM line (lateral rms 2.5 m, p95 4.8 m, free-scale check 0.9978). The line itself is OSM only. Timing line = first point of that reference lap. No 2026 session yet for a cross-check; expect about 30 m accuracy along the track. Width consistency check (not used for the geometry): 3.6 % of the reference lap is farther than half-width minus 1 m (5.0 m) from the centerline. Corner distances = official turn markers projected on the centerline. Round = position among the 2026 meetings that OpenF1 lists as not cancelled (Bahrain in April and Saudi Arabia are listed as cancelled). Official length and turn count: formula1.com 2026 race page / Wikipedia."
+}

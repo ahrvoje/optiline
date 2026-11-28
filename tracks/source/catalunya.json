@@ -1,0 +1,99 @@
+{
+ "id": "catalunya",
+ "name": "Circuit de Barcelona-Catalunya",
+ "grandPrix": "Barcelona-Catalunya Grand Prix",
+ "country": "Spain",
+ "round": 7,
+ "officialLengthM": 4657,
+ "measuredLengthM": 4663.2,
+ "turns": 14,
+ "direction": "clockwise",
+ "geometrySource": "OpenStreetMap, relation 284540; ways in driving order from the timing line: 831804327, 1560896065, 1560896066, 1560896061, 893732520, 831804325, 990483278. Extract of 2026-11-26 (Overpass API). Way centerlines chained, centripetal Catmull-Rom spline, 3 m Gaussian smoothing, resampled at 2-6 m. Local frame: equirectangular on WGS84, origin lat 41.57050, lon 2.25900.",
+ "licence": "ODbL 1.0, © OpenStreetMap contributors",
+ "widthNote": "12 m (6.0 m each side), constant: 'Width 12m / 39.37ft' on the motogp.com circuit specification page for Catalunya. No sourced local values.",
+ "raceHeld2026": true,
+ "pole2026": {
+  "timeS": 74.679,
+  "driver": "George RUSSELL",
+  "wet": false,
+  "note": "Fastest lap in the OpenF1 'laps' data of the 2026 Qualifying session (session_key 11303), car 63, lap 12, tyre SOFT. Not checked against deleted lap times or the official classification."
+ },
+ "corners": [
+  {
+   "number": 1,
+   "distanceM": 814.2,
+   "name": "Elf"
+  },
+  {
+   "number": 2,
+   "distanceM": 899.2,
+   "name": ""
+  },
+  {
+   "number": 3,
+   "distanceM": 1158.8,
+   "name": "Renault"
+  },
+  {
+   "number": 4,
+   "distanceM": 1736.3,
+   "name": "Repsol"
+  },
+  {
+   "number": 5,
+   "distanceM": 2174.0,
+   "name": "Seat"
+  },
+  {
+   "number": 6,
+   "distanceM": 2358.5,
+   "name": ""
+  },
+  {
+   "number": 7,
+   "distanceM": 2529.5,
+   "name": "Würth"
+  },
+  {
+   "number": 8,
+   "distanceM": 2624.3,
+   "name": ""
+  },
+  {
+   "number": 9,
+   "distanceM": 2892.5,
+   "name": "Campsa"
+  },
+  {
+   "number": 10,
+   "distanceM": 3495.0,
+   "name": "La Caixa"
+  },
+  {
+   "number": 11,
+   "distanceM": 3646.6,
+   "name": ""
+  },
+  {
+   "number": 12,
+   "distanceM": 3755.2,
+   "name": "Banc Sabadell"
+  },
+  {
+   "number": 13,
+   "distanceM": 4033.6,
+   "name": ""
+  },
+  {
+   "number": 14,
+   "distanceM": 4349.1,
+   "name": ""
+  }
+ ],
+ "weakSections": [
+  "s 3470-3496 m (near T10): the F1 reference lap runs up to 8.1 m to the left of the OSM centerline, more than a 12 m track allows; centerline position or local width is doubtful.",
+  "s 1041 m: curvature peak (radius below 100 m) more than 80 m from any official turn marker; either the entry or exit of a long turn or an OSM mapping kink.",
+  "s 3842 m: curvature peak (radius below 100 m) more than 80 m from any official turn marker; either the entry or exit of a long turn or an OSM mapping kink."
+ ],
+ "notes": "Way choice, driving direction, timing-line position and turn positions come from the MultiViewer circuit data (circuit_key 15, reference lap of 2023) fitted rigidly to the OSM line (lateral rms 2.6 m, p95 5.4 m, free-scale check 1.0015). The line itself is OSM only. Timing line = first point of that reference lap. Cross-check: the two fastest cars of 2026 Qualifying are +5 to +10 m from this point at their OpenF1 lap start and lap end times (clock scatter of about 0.2 s = 15 m), so the position is good to about 30 m. Width consistency check (not used for the geometry): 6.7 % of the reference lap is farther than half-width minus 1 m (5.0 m) from the centerline. Corner distances = official turn markers projected on the centerline. Round = position among the 2026 meetings that OpenF1 lists as not cancelled (Bahrain in April and Saudi Arabia are listed as cancelled). Official length and turn count: formula1.com 2026 race page / Wikipedia."
+}

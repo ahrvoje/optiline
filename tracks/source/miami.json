@@ -1,0 +1,124 @@
+{
+ "id": "miami",
+ "name": "Miami International Autodrome",
+ "grandPrix": "Miami Grand Prix",
+ "country": "United States",
+ "round": 4,
+ "officialLengthM": 5412,
+ "measuredLengthM": 5410.3,
+ "turns": 19,
+ "direction": "counterclockwise",
+ "geometrySource": "OpenStreetMap, no circuit relation; ways in driving order from the timing line: 1485453197, 1017340351, 1485453204, 1472684485, 1485453202, 1485453200, 1472686141. Extract of 2026-11-26 (Overpass API). Way centerlines chained, centripetal Catmull-Rom spline, 3 m Gaussian smoothing, resampled at 2-6 m. Local frame: equirectangular on WGS84, origin lat 25.95650, lon -80.23850.",
+ "licence": "ODbL 1.0, © OpenStreetMap contributors",
+ "widthNote": "No sourced width figure found. Default 13 m used (6.5 m each side), constant. Tilke only states that the track 'was widened by up to three meters' without place or resulting width.",
+ "raceHeld2026": true,
+ "pole2026": {
+  "timeS": 87.798,
+  "driver": "Kimi ANTONELLI",
+  "wet": false,
+  "note": "Fastest lap in the OpenF1 'laps' data of the 2026 Qualifying session (session_key 11276), car 12, lap 14, tyre SOFT. Not checked against deleted lap times or the official classification."
+ },
+ "corners": [
+  {
+   "number": 1,
+   "distanceM": 377.9,
+   "name": ""
+  },
+  {
+   "number": 2,
+   "distanceM": 494.7,
+   "name": ""
+  },
+  {
+   "number": 3,
+   "distanceM": 589.2,
+   "name": ""
+  },
+  {
+   "number": 4,
+   "distanceM": 1154.0,
+   "name": ""
+  },
+  {
+   "number": 5,
+   "distanceM": 1290.1,
+   "name": ""
+  },
+  {
+   "number": 6,
+   "distanceM": 1435.1,
+   "name": ""
+  },
+  {
+   "number": 7,
+   "distanceM": 1573.0,
+   "name": ""
+  },
+  {
+   "number": 8,
+   "distanceM": 1675.6,
+   "name": ""
+  },
+  {
+   "number": 9,
+   "distanceM": 2199.8,
+   "name": ""
+  },
+  {
+   "number": 10,
+   "distanceM": 2480.2,
+   "name": ""
+  },
+  {
+   "number": 11,
+   "distanceM": 3120.3,
+   "name": ""
+  },
+  {
+   "number": 12,
+   "distanceM": 3247.2,
+   "name": ""
+  },
+  {
+   "number": 13,
+   "distanceM": 3383.1,
+   "name": ""
+  },
+  {
+   "number": 14,
+   "distanceM": 3463.6,
+   "name": ""
+  },
+  {
+   "number": 15,
+   "distanceM": 3484.8,
+   "name": ""
+  },
+  {
+   "number": 16,
+   "distanceM": 3583.1,
+   "name": ""
+  },
+  {
+   "number": 17,
+   "distanceM": 4907.1,
+   "name": ""
+  },
+  {
+   "number": 18,
+   "distanceM": 5047.8,
+   "name": ""
+  },
+  {
+   "number": 19,
+   "distanceM": 5261.4,
+   "name": ""
+  }
+ ],
+ "weakSections": [
+  "s 388-412 m (near T1): the F1 reference lap runs up to 8.5 m to the right of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 3126-3144 m (near T11): the F1 reference lap runs up to 8.0 m to the left of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful.",
+  "s 5266-5276 m (near T19): the F1 reference lap runs up to 7.2 m to the right of the OSM centerline, more than a 13 m track allows; centerline position or local width is doubtful."
+ ],
+ "notes": "Way choice, driving direction, timing-line position and turn positions come from the MultiViewer circuit data (circuit_key 151, reference lap of 2022) fitted rigidly to the OSM line (lateral rms 3.0 m, p95 5.9 m, free-scale check 0.9984). The line itself is OSM only. Timing line = first point of that reference lap. Cross-check: the two fastest cars of 2026 Qualifying are +15 to +24 m from this point at their OpenF1 lap start and lap end times (clock scatter of about 0.2 s = 15 m), so the position is good to about 30 m. Width consistency check (not used for the geometry): 6.2 % of the reference lap is farther than half-width minus 1 m (5.5 m) from the centerline. Corner distances = official turn markers projected on the centerline. Round = position among the 2026 meetings that OpenF1 lists as not cancelled (Bahrain in April and Saudi Arabia are listed as cancelled). Official length and turn count: formula1.com 2026 race page / Wikipedia."
+}
