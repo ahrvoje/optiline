@@ -1,5 +1,5 @@
 /**
- * Vehicle geometry (§15.4).
+ * Vehicle geometry.
  *
  * The drawn rectangle has the physical dimensions Lv × Wv (safety
  * margin excluded), centered on the racing-line point with its long
@@ -25,7 +25,7 @@ export function rectangleCorners(
   const hl = lengthM / 2;
   const hw = widthM / 2;
   const { x, y, tx, ty } = pose;
-  const nx = -ty; // left normal N = iT (§5.2)
+  const nx = -ty; // left normal N = iT
   const ny = tx;
   return Float64Array.from([
     x - hl * tx + hw * nx,

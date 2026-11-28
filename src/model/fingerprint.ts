@@ -1,5 +1,5 @@
 /**
- * Canonical JSON and SHA-256 fingerprints (§20.5).
+ * Canonical JSON and SHA-256 fingerprints.
  *
  * Canonical form: UTF-8, object keys sorted by code unit, no
  * insignificant whitespace, arrays in stored order, and decimal numbers
@@ -81,7 +81,7 @@ function hex(bytes: Uint8Array): string {
   return s;
 }
 
-/** Track fingerprint = SHA-256 of the canonical source record (§7.1, §20.5). */
+/** Track fingerprint = SHA-256 of the canonical source record. */
 export function trackFingerprint(source: TrackSourceJson): Promise<string> {
   return sha256HexOfString(canonicalJson(source));
 }
@@ -90,7 +90,7 @@ export function trackFingerprint(source: TrackSourceJson): Promise<string> {
  * Settings fingerprint for the message envelope and run checkpoints.
  * Covers all vehicle/dynamics settings plus the optimizer seed and
  * deterministic flag, because a resumed run must reproduce the same
- * search (§16.4, §23.2). `candidateVisibility` is display-only and is
+ * search. `candidateVisibility` is display-only and is
  * deliberately excluded so a display change never invalidates a run.
  */
 export function settingsFingerprint(
@@ -110,7 +110,7 @@ export function settingsFingerprint(
 }
 
 /**
- * Canonical string of vehicle/dynamics settings only. §16.3 marks the
+ * Canonical string of vehicle/dynamics settings only. The page marks the
  * current result `settings changed` when geometry or dynamics change;
  * optimizer-group changes (seed, determinism, visibility) do not.
  */

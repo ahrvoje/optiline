@@ -1,6 +1,5 @@
 /**
- * Import/export of .opprofile.json and .optrack.json files (§16.2,
- * §20.1, §20.3, §26).
+ * Import/export of .opprofile.json and .optrack.json files.
  *
  * Import policy: this module performs only the input-safety gate (size
  * limit, nesting depth, JSON well-formedness, structural shape). All
@@ -8,7 +7,7 @@
  * curvature representation is revalidated; PH-only profiles are invalid.
  *
  * Error text identifies the offending field and rule and never renders
- * raw untrusted content (§26).
+ * raw untrusted content.
  */
 import type {
   SavedProfileJson,
@@ -18,8 +17,8 @@ import type {
 } from "@/model/contracts";
 import { GATE_COUNT } from "@/model/contracts";
 
-export const MAX_IMPORT_BYTES = 20 * 1024 * 1024; // 20 MiB (§26)
-export const MAX_IMPORT_DEPTH = 16; // (§26)
+export const MAX_IMPORT_BYTES = 20 * 1024 * 1024; // 20 MiB
+export const MAX_IMPORT_DEPTH = 16;
 
 export class ImportError extends Error {
   constructor(
@@ -101,7 +100,7 @@ function requireBoundedArray(
 }
 
 /**
- * Structural check of a track source file (§20.1). Unknown fields are
+ * Structural check of a track source file. Unknown fields are
  * rejected. Mathematical validity (closure, offsets, corridor cells) is
  * exclusively the certifier worker's compileTrack job.
  */
@@ -121,7 +120,7 @@ export function validateTrackSourceShape(value: unknown): TrackSourceJson {
     "sourceVersion",
   ]);
   for (const key of Object.keys(obj)) {
-    if (!known.has(key)) throw new ImportError(key, "unknown field is rejected (§20.1)");
+    if (!known.has(key)) throw new ImportError(key, "unknown field is rejected");
   }
   if (obj["schemaVersion"] !== 1) throw new ImportError("schemaVersion", "must be 1");
   const id = requireString(obj, "id", 128);
@@ -183,7 +182,7 @@ export function validateTrackSourceShape(value: unknown): TrackSourceJson {
 }
 
 /**
- * Structural check of a saved profile file (§20.3). Every stored claim
+ * Structural check of a saved profile file. Every stored claim
  * (lap time, certificates, nodes) remains untrusted; the certifier worker
  * recomputes all of it from the canonical curvature representation.
  */

@@ -63,7 +63,7 @@ subject to the friction superellipse at both ends of every segment, the power li
 
 The offset may change by at most 1.75 m per metre of station spacing (60° to the reference line). Beyond that, three neighboring points no longer describe the path between them: the curvature formula reads a sideways step as an almost straight line. A solve with corridor limits starts from the given line clamped into the corridor; that line is first relaxed toward least bending until it has no sideways step and no turn below the turning radius. A corridor limit never moves the car off the track: where the two conflict, the track limit holds.
 
-All constraints are inequalities, so a primal-dual interior-point method that keeps every iterate strictly feasible needs only one symmetric positive definite band matrix per Newton step. One iteration costs $O(N)$; a lap converges in about 70 to 170 iterations.
+All constraints are inequalities, so a primal-dual interior-point method that keeps every iterate strictly feasible needs only one symmetric positive definite band matrix per Newton step. One iteration costs $O(N)$; a lap converges in about 75 to 210 iterations (all 31 catalog tracks, repeat solves of the containment check included).
 
 A solve result is not trusted directly:
 
@@ -185,6 +185,15 @@ The solver does not model contact between cars. The loop adds two rules, for the
 | Deployment | Static Vite build with relative URLs for GitHub Pages |
 
 The application has no server-side component and no account system.
+
+## Documents
+
+| Document | Content |
+| --- | --- |
+| [LINE_OPTIMIZER.md](LINE_OPTIMIZER.md) | The full mathematical core: track and line representation, the optimisation problem, the interior-point method, the independent check, the derived lines, the calibration. Every formula and constant of the solver is in it |
+| [PROJECT_SPECIFICATION.md](PROJECT_SPECIFICATION.md) | What the product must do, its data contracts, and its acceptance tests |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Modules, worker protocol, data pipeline, build and test |
+| [tracks/source/README.md](tracks/source/README.md) | Source and licence of each circuit |
 
 ## References
 

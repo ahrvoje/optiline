@@ -439,7 +439,7 @@ function legendRow(entry:LegendEntry):HTMLElement{
   const swatch=entry.kind==="band"?`<rect width="30" height="12" fill="${LANE_COLOR}"/><rect width="30" height="12" fill="${style.color}"/>`:strokesOf(style).map(stroke=>`<line x1="4" y1="6" x2="27" y2="6" stroke="${stroke.color}" stroke-width="${stroke.widthPx}" stroke-linecap="round"${stroke.dash?` stroke-dasharray="${stroke.dash.join(" ")}"`:""}/>`).join("");
   row.innerHTML=`<svg width="30" height="12" viewBox="0 0 30 12" aria-hidden="true">${swatch}</svg><span></span>`;row.querySelector("span")!.textContent=entry.label;
   // A line that the user can switch: the row is a label with a checkbox.
-  if(entry.checked!==undefined){const label=document.createElement("label"),box=document.createElement("input");label.className="legend-row legend-switch";label.dataset.legend=entry.id;box.type="checkbox";box.id=`${entry.id}-line-toggle`;box.checked=entry.checked;box.onchange=()=>{realLineVisible=box.checked;if(scene.realLine)scene.realLine.visible=realLineVisible;};label.append(box,...row.childNodes);return label;}
+  if(entry.checked!==undefined){const label=document.createElement("label"),box=document.createElement("input");label.className="legend-row legend-switch";label.dataset.legend=entry.id;box.type="checkbox";box.id=`${entry.id}-line-toggle`;box.checked=entry.checked;box.onchange=()=>{realLineVisible=box.checked;if(scene.realLine)scene.realLine.visible=realLineVisible;legendKey="";};label.append(box,...row.childNodes);return label;}
   return row;
 }
 /** The legend lists what the scene shows now; it is rebuilt only when that set changes. */

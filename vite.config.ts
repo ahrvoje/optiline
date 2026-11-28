@@ -4,9 +4,9 @@ import { fileURLToPath } from "node:url";
 const sourceRoot = fileURLToPath(new URL("./src", import.meta.url));
 const publicRoot = fileURLToPath(new URL("./public", import.meta.url));
 
-// Static build (§6.3). Cross-origin isolation headers enable
-// SharedArrayBuffer for low-latency STOP and shared diagnostics; the
-// production host must send the same headers.
+// Static build. The development and preview servers send cross-origin
+// isolation headers. The present page does not need them (it uses no
+// SharedArrayBuffer), so the production host does not have to send them.
 const isolationHeaders = {
   "Cross-Origin-Opener-Policy": "same-origin",
   "Cross-Origin-Embedder-Policy": "require-corp",

@@ -1,7 +1,6 @@
 /**
- * Render scene contract shared by the WebGPU renderer and the Canvas 2D
- * fallback (§15.1). Both implementations consume the same scene and
- * follow the identical draw order:
+ * Render scene contract of the Canvas 2D renderer. The display list
+ * (display-list.ts) consumes the scene and follows this draw order:
  *
  *  1. background and grid
  *  2. track lane fill
@@ -20,7 +19,7 @@ import type { CurvatureLineSpec } from "@/renderer/ph-tessellate";
 export interface SceneVehicle {
   x: number;
   y: number;
-  /** Unit tangent from the analytic frame (§12.9). */
+  /** Unit tangent from the analytic frame. */
   tx: number;
   ty: number;
   lengthM: number;
@@ -28,7 +27,7 @@ export interface SceneVehicle {
   color: string;
   focused: boolean;
   label: string;
-  /** Optional translucent Le × We safety envelope (§15.4). */
+  /** Optional translucent Le × We safety envelope. */
   envelope: { lengthM: number; widthM: number } | null;
 }
 
@@ -42,7 +41,7 @@ export interface SceneLabel {
 export interface RenderScene {
   camera: CameraState;
   track: CompiledTrackJson | null;
-  /** Draw the idle centerline when no result exists (§15.3). */
+  /** Draw the idle centerline when no result exists. */
   showCenterline: boolean;
   /** Interleaved x,y candidate polylines with float start offsets. */
   candidateLines: Float32Array | null;
@@ -121,7 +120,7 @@ export function emptyScene(): RenderScene {
 /**
  * Candidate display lines arrive from the optimizer worker as
  * transferable typed arrays. The contract does not state whether their
- * coordinates are physical meters or §7.5 normalized GPU coordinates,
+ * coordinates are physical meters or normalized coordinates,
  * so the renderer detects it: a physical track is 180–320 m across
  * while normalized geometry lies within about one unit. When the
  * extent is ≤ 4 units the points are denormalized with z = ẑ·H + O.

@@ -1,5 +1,5 @@
 /**
- * Scene -> ordered primitive list (§15.1).
+ * Scene -> ordered primitive list.
  *
  * Both renderers replay this one list in order, which makes the
  * mandated draw order a structural property: the WebGPU path and the
@@ -123,7 +123,7 @@ export function legendEntries(scene: RenderScene): LegendEntry[] {
   return entries;
 }
 
-const TESSELLATION_TOL_CSS_PX = 0.35; // §15.1
+const TESSELLATION_TOL_CSS_PX = 0.35;
 
 export function buildDisplayList(
   scene: RenderScene,
@@ -151,7 +151,7 @@ export function buildDisplayList(
     // so its dark squares cannot look like gaps at the periodic seam.
     prims.push({ kind: "line", pts: geom.left, color: LINE_COLORS.leftBoundary, widthPx: 2, dash: null });
     prims.push({ kind: "line", pts: geom.right, color: LINE_COLORS.rightBoundary, widthPx: 2, dash: null });
-    // Idle centerline when no result exists (§15.3).
+    // Idle centerline when no result exists.
     if (scene.showCenterline) {
       prims.push({ kind: "line", pts: geom.centerline, ...LINE_STYLES.centerline });
     }

@@ -1,5 +1,5 @@
 /**
- * IndexedDB persistence (§20.4).
+ * IndexedDB persistence (PROJECT_SPECIFICATION.md, section 10).
  *
  * Database `optiline` version 1 with the four object stores from the
  * shared contract. All keys are out-of-line and exactly as specified:
@@ -101,7 +101,7 @@ export async function getProfilesForTrack(trackFingerprint: string): Promise<Sav
 }
 
 /**
- * The SAVE transaction (§20.4): writes the profile and updates track
+ * The SAVE transaction: writes the profile and updates track
  * metadata in one atomic transaction.
  */
 export async function saveProfileTransaction(profile: SavedProfileJson): Promise<void> {
@@ -201,7 +201,7 @@ export async function deleteImportedTrack(fingerprint: string): Promise<void> {
 
 /* --------------------------------- checkpoints -------------------------------- */
 
-/** Store key is the concatenated track+settings fingerprint (§20.4). */
+/** Store key is the concatenated track+settings fingerprint. */
 export function checkpointKey(trackFingerprint: string, settingsFingerprint: string): string {
   return `${trackFingerprint}:${settingsFingerprint}`;
 }

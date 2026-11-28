@@ -1,10 +1,10 @@
 /**
- * Optiline shared data contracts (PROJECT_SPECIFICATION.md §20, §21, App. C).
+ * Optiline shared data contracts (PROJECT_SPECIFICATION.md sections 6, 7 and 10).
  *
- * This module is the authoritative TypeScript-side contract for worker
- * messages, persisted records, and application states. Exact PH certification
- * originates in C99/WASM; the V2 FP64 Fourier and curvature reference stages
- * are shared TypeScript worker modules, and coarse population scores use WGSL.
+ * This module holds the types of the track record, the vehicle settings and
+ * the persisted records, and the default car. The messages between the page
+ * and the solver worker are in src/solver/protocol.ts. Some error codes,
+ * counts and states in this file have no reader in the present page.
  */
 
 /** Stable error codes (Appendix C). Errors are never identified by text. */
@@ -30,7 +30,7 @@ export type OpErrorCode =
   | "PERSISTENCE_FAILED"
   | "STALE_MESSAGE";
 
-/** Numeric values are frozen to match c/include/optiline/op_types.h. */
+/** Numeric values of the error codes. */
 export const OP_ERROR_CODE_VALUES: Record<OpErrorCode, number> = {
   INVALID_INPUT: 1,
   TRACK_CONSTRUCTION_FAILED: 2,
@@ -62,7 +62,7 @@ export interface OpError {
   detail: Record<string, number>;
 }
 
-/** GPU/CPU-search first-failure rejection codes (§14.5). */
+/** First-failure rejection codes of a population search; no reader in the present page. */
 export const REJECTION_LABELS = [
   "valid",
   "nonfinite_input",
@@ -80,7 +80,7 @@ export const REJECTION_LABELS = [
 ] as const;
 export type RejectionLabel = (typeof REJECTION_LABELS)[number];
 
-/** Fixed topology (§8.2, §10.4, §12). */
+/** Fixed topology of a PH line: 64 gates, 128 spans (LINE_OPTIMIZER.md, Appendix A). */
 export const GATE_COUNT = 64;
 export const SPAN_COUNT = 128;
 export const MICRO_COUNT = 256;
@@ -88,7 +88,7 @@ export const INCUMBENT_EDGES = 1024;
 export const MAX_PROFILE_EDGES = 8192;
 export const CHAIN_COUNT = 1024;
 
-/** Application states (§16.5, §21). */
+/** Application states. */
 export type AppState =
   | "loading"
   | "ready"
@@ -100,7 +100,7 @@ export type AppState =
   | "gpuLost"
   | "error";
 
-/** Vehicle and dynamics settings (§11.1). Stored in SI units. */
+/** Vehicle and dynamics settings (LINE_OPTIMIZER.md, section 4.1). Stored in SI units. */
 export interface VehicleSettings {
   massKg: number;
   lengthM: number;
@@ -114,7 +114,7 @@ export interface VehicleSettings {
   dragAreaM2: number;
   downforceAreaM2: number;
   airDensity: number;
-  /** null = disabled (§11.1). */
+  /** null = one car length (LINE_OPTIMIZER.md, section 4.2). */
   kappaMax: number | null;
   /** Engine power limit; null = traction-limited only. */
   powerKw: number | null;
@@ -184,15 +184,15 @@ export const VEHICLE_RANGES: Record<Exclude<keyof VehicleSettings, "kappaMax" | 
 };
 
 export interface OptimizerSettings {
-  /** 64-bit seed as two u32 words (§16.3, §20.3). */
+  /** 64-bit seed as two u32 words. */
   seedLo: number;
   seedHi: number;
   deterministic: boolean;
-  /** Translucent in-progress candidate lines shown, at most 64 (§15.1). */
+  /** Translucent in-progress candidate lines shown, at most 64. */
   candidateVisibility: number;
 }
 
-/** Track source JSON (§20.1), extension .optrack.json. */
+/** Track source JSON, extension .optrack.json. */
 export interface TrackSourceJson {
   schemaVersion: 1;
   id: string;
@@ -207,7 +207,7 @@ export interface TrackSourceJson {
   sourceVersion: number;
 }
 
-/** Compiled track asset (§20.2). Numeric arrays have fixed lengths
+/** Compiled track asset (PROJECT_SPECIFICATION.md, section 6.2). Numeric arrays have fixed lengths
  * recorded in schemas/compiled-track.schema.json. */
 export interface CompiledTrackJson {
   schemaVersion: 1;
@@ -279,7 +279,7 @@ export interface CertificateReportJson {
   pass: boolean;
 }
 
-/** Saved profile (§20.3), extension .opprofile.json. */
+/** Saved profile (PROJECT_SPECIFICATION.md, section 10), extension .opprofile.json. */
 export interface SavedProfileJson {
   schemaVersion: 2;
   profileId: string; // UUID v4
@@ -381,7 +381,7 @@ export interface V2RepresentationsJson {
 }
 
 /* ------------------------------------------------------------------ */
-/* Rendering constants (§15.3, §17.1).                                */
+/* Rendering constants.                                                */
 /* ------------------------------------------------------------------ */
 export const LINE_COLORS = {
   certifiedBest: "#ff8a1f",
@@ -402,7 +402,7 @@ export const CHART_COLORS = {
   curvature: "#ab8cff",
 } as const;
 
-/** Fixed color-blind-safe palette keyed by profile UUID (§15.3). */
+/** Fixed color-blind-safe palette keyed by profile UUID. */
 export const PROFILE_PALETTE = [
   "#4fc3f7",
   "#ffb74d",
@@ -423,7 +423,7 @@ export function profileColor(uuid: string): string {
   return color ?? PROFILE_PALETTE[0];
 }
 
-/** IndexedDB layout (§20.4). */
+/** IndexedDB layout (PROJECT_SPECIFICATION.md, section 10). */
 export const DB_NAME = "optiline";
 export const DB_VERSION = 1;
 export const STORE_TRACKS = "tracks";

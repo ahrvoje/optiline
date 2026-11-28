@@ -1,5 +1,5 @@
 /**
- * Camera (§15.2, §5.2).
+ * Camera.
  *
  * Two modes: `Fit all` and `Zoomed`. Both produce one affine
  * world-to-screen transform in CSS pixels with +y up in world
@@ -27,7 +27,7 @@ export interface WorldBounds {
 export type Affine2x3 = readonly [number, number, number, number, number, number];
 
 /**
- * The single world-to-screen matrix (§5.2). Screen x right, screen y
+ * The single world-to-screen matrix. Screen x right, screen y
  * down; the y flip lives here and nowhere else.
  */
 export function worldToScreenMatrix(
@@ -68,7 +68,7 @@ export function fitAllCamera(bounds: WorldBounds, viewportW: number, viewportH: 
 }
 
 /**
- * `Zoomed` (§15.2, exact): the camera centers the focused vehicle's
+ * `Zoomed` (exact): the camera centers the focused vehicle's
  * physical rectangle every animation frame with no smoothing, clamp,
  * look-ahead, or rotation. With unit tangent T = (Tx, Ty) and left
  * normal N = (-Ty, Tx), the axis-aligned world extents of the physical

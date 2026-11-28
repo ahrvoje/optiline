@@ -1,16 +1,15 @@
 /**
- * Display-only PH evaluation and adaptive tessellation (§15.1).
+ * PH curve evaluation, exact offset boundaries, and adaptive tessellation
+ * (LINE_OPTIMIZER.md, Appendix A).
  *
- * Rendering is not part of geometric certification (§15.1) and
- * TypeScript never holds an authoritative copy of the mathematics
- * (§1): everything in this module exists only to turn already-certified
- * data (preimage controls, gate points, exact rational boundary
- * controls, corridor cells) into screen polylines and triangles. All
- * certified numbers still originate in C99/WASM or WGSL.
+ * This module evaluates the Pythagorean-hodograph centerline of a lab or
+ * custom track from its preimage controls and gate points, builds the exact
+ * rational offset boundaries, samples a line at equal parameter steps, and
+ * turns lines, boundaries and corridor cells into screen polylines and
+ * triangles. The solver reads the centerline of such a track through it.
  *
- * The evaluation is analytic (§15.1): quintic span position controls
- * are built from the quadratic preimage exactly as §8.3–§8.5 and §9.2
- * prescribe, and evaluated by de Casteljau. Tessellation subdivides
+ * The evaluation is analytic: quintic span position controls are built
+ * from the quadratic preimage and evaluated by de Casteljau. Tessellation subdivides
  * until the midpoint-to-chord deviation is below the requested world
  * tolerance (0.35 CSS px divided by the camera scale). Closed lines
  * repeat their first vertex so there is no visible seam.
@@ -48,13 +47,13 @@ export interface CurvatureLineSpec {
 
 export type LineSpec = PhLineSpec | CurvatureLineSpec;
 
-const H = 0.5; // compiled span width (§8.2)
+const H = 0.5; // span width in the curve parameter
 const MAX_DEPTH = 16;
 
 /* ------------------------------- preimage access ------------------------------ */
 
 /**
- * Extended antiperiodic control access (§5.4): c_{j+kn} = (-1)^k c_j.
+ * Extended antiperiodic control access: c_{j+kn} = (-1)^k c_j.
  * The sign applies before the wrapped base index; a plain modulo is
  * incorrect.
  */
@@ -73,7 +72,7 @@ function control(pre: Float64Array, index: number): [number, number] {
   return [sign * pre[2 * j]!, sign * pre[2 * j + 1]!];
 }
 
-/** §8.3 uniform quadratic Bézier extraction for span j: b0, b1, b2. */
+/** Uniform quadratic Bézier extraction for span j: b0, b1, b2. */
 export function spanPreimageBezier(
   pre: Float64Array,
   span: number,
@@ -92,7 +91,7 @@ function cMul(a: [number, number], b: [number, number]): [number, number] {
   return [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
 }
 
-/** §8.4 degree-4 Bernstein hodograph coefficients q0..q4 of w². */
+/** Degree-4 Bernstein hodograph coefficients q0..q4 of w². */
 function hodographCoefficients(
   b0: [number, number],
   b1: [number, number],
@@ -191,14 +190,14 @@ const BINOMIAL = [
   [1, 9, 36, 84, 126, 126, 84, 36, 9, 1],
 ] as const;
 
-/** §9.2 exact quadratic Bernstein Gram matrix. */
+/** Exact quadratic Bernstein Gram matrix. */
 const GRAM = [
   [1 / 5, 1 / 10, 1 / 30],
   [1 / 10, 2 / 15, 1 / 10],
   [1 / 30, 1 / 10, 1 / 5],
 ] as const;
 
-/** §9.2 exact span displacement Φ(b) = h · bᵀ G b (complex bilinear). */
+/** Exact span displacement Φ(b) = h · bᵀ G b (complex bilinear). */
 export function spanDisplacement(
   b: [[number, number], [number, number], [number, number]],
 ): [number, number] {
@@ -218,7 +217,7 @@ export function spanDisplacement(
 /* --------------------------- span position controls --------------------------- */
 
 /**
- * Position controls for all 128 spans (§8.5 with the §9.2 anchor rule):
+ * Position controls for all 128 spans, with the gate anchor rule:
  * span 2i starts exactly at gate point P_i and span 2i+1 starts at
  * P_i + Φ(b_{2i}). Returns Float64Array of 128 × 6 complex controls
  * (128 * 12 numbers).
@@ -405,7 +404,7 @@ export function sampleLineFrames(spec: LineSpec, count: number): LineFrame[] {
  * Adaptive closed-line tessellation. Subdivides each span until the
  * curve midpoint deviates from the chord midpoint by less than
  * `tolWorld` meters. The final vertex repeats the first (seamless
- * closure, §15.1).
+ * closure).
  */
 export function tessellateLine(spec: LineSpec, tolWorld: number): Float32Array {
   if (spec.kind === "curvature") {
@@ -462,9 +461,9 @@ function subdivide(
 /* --------------------------- racing-line gate points -------------------------- */
 
 /**
- * Racing-line gate points P_i = C_i + d_i · N_c(i/64) (§9.1). The
+ * Racing-line gate points P_i = C_i + d_i · N_c(i/64). The
  * centerline normal at gate i is evaluated from the compiled track's
- * centerline preimage at span 2i, ν = 0, where w(0) = b0 (§8.3, §8.6).
+ * centerline preimage at span 2i, ν = 0, where w(0) = b0.
  */
 export function racingLineGatePoints(
   track: CompiledTrackJson,
@@ -499,7 +498,7 @@ export function racingLineFromPreimage(
   };
 }
 
-/** Left unit normal of the centerline at gate i (§8.6: N_L = iT). */
+/** Left unit normal of the centerline at gate i (N_L = iT). */
 export function gateLeftNormal(centerPreimage: Float64Array, i: number): [number, number] {
   const b = spanPreimageBezier(centerPreimage, 2 * i);
   const w = b[0]; // w(0) = b0
@@ -530,7 +529,7 @@ export function centerlineSpec(track: CompiledTrackJson): PhLineSpec {
 }
 
 /**
- * Exact degree-9 rational PH offset z_d = (zR + d·iQ) / R (§8.9).
+ * Exact degree-9 rational PH offset z_d = (zR + d·iQ) / R.
  * The returned spans share exact endpoints, and the final span ends at
  * the first offset point because the source PH line is periodic.
  */
@@ -584,7 +583,7 @@ export function exactOffsetBoundary(spec: PhLineSpec, signedDistance: number): R
 /* ---------------------------- boundary tessellation --------------------------- */
 
 /**
- * Adaptive tessellation of the exact rational offset boundary (§8.9).
+ * Adaptive tessellation of the exact rational offset boundary.
  * Each stored span has degree-9 homogeneous numerator controls and
  * positive weights; points are evaluated by homogeneous de Casteljau
  * and divided at the end.
@@ -664,7 +663,7 @@ function subdivideRational(
 
 /**
  * Lane fill geometry: every proven corridor cell is a convex subset of
- * the exact lane (§7.4), so filling the union of cells fills the lane
+ * the exact lane, so filling the union of cells fills the lane
  * to within the documented 1 mm cover tolerance. Cell polygons are
  * recovered by clipping a large box against the cell's half-spaces
  * (robust regardless of half-space ordering) and fanned into triangles.
@@ -744,7 +743,7 @@ export interface TrackGeometry {
   centerline: Float32Array;
   /** Start/finish stripe endpoints [x1,y1,x2,y2] across the lane. */
   startStripe: [number, number, number, number];
-  /** Complete outer-boundary bounds for Fit-all (§15.2). */
+  /** Complete outer-boundary bounds for Fit-all. */
   bounds: WorldBounds;
   tolWorld: number;
 }
