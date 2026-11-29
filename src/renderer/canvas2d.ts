@@ -3,6 +3,7 @@ import { applyAffine, worldToScreenMatrix } from "@/renderer/camera";
 import { BACKGROUND_COLOR, buildDisplayList } from "@/renderer/display-list";
 import { TessellationCache } from "@/renderer/ph-tessellate";
 import type { RenderScene, TrackRenderer } from "@/renderer/scene";
+import { layoutBox, pixelRatio } from "@/ui-view";
 
 export class Canvas2DRenderer implements TrackRenderer {
   readonly kind = "canvas2d" as const;
@@ -18,9 +19,9 @@ export class Canvas2DRenderer implements TrackRenderer {
   }
 
   render(scene: RenderScene): void {
-    const rect = this.#canvas.getBoundingClientRect();
+    const rect = layoutBox(this.#canvas);
     const width = Math.max(1, rect.width), height = Math.max(1, rect.height);
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = pixelRatio();
     const pixelW = Math.round(width * dpr), pixelH = Math.round(height * dpr);
     if (this.#canvas.width !== pixelW || this.#canvas.height !== pixelH) {
       this.#canvas.width = pixelW; this.#canvas.height = pixelH;

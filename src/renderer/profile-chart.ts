@@ -4,6 +4,7 @@ import {
   CONSTRAINT_COLORS,
   type ProfileLimitDomain,
 } from "@/optimizer/constraint-domain";
+import { layoutBox, pixelRatio } from "@/ui-view";
 
 interface Series {
   shortName: string;
@@ -152,9 +153,9 @@ export function profileTimeAtCanvasX(
   clientX: number,
 ): number | null {
   if (profile.nodes.length < 2) return null;
-  const rect = canvas.getBoundingClientRect();
+  const rect = layoutBox(canvas);
   const layout = chartLayout(rect.width, rect.height);
-  const ratio = Math.max(0, Math.min(1, (clientX - rect.left - layout.left) / layout.width));
+  const ratio = Math.max(0, Math.min(1, ((clientX - rect.left) / rect.scale - layout.left) / layout.width));
   if (axis === "time") return ratio * profileExtent(profile, "time");
   const target = ratio * profileExtent(profile, "distance");
   const nodes = profile.nodes;
@@ -181,10 +182,10 @@ export function drawProfileChart(
   comparisons: ChartProfile[] = [],
   options: ChartOptions = { xAxis: "time", cursorTime: null },
 ): void {
-  const rect = canvas.getBoundingClientRect();
+  const rect = layoutBox(canvas);
   const width = Math.max(1, rect.width);
   const height = Math.max(1, rect.height);
-  const dpr = window.devicePixelRatio || 1;
+  const dpr = pixelRatio();
   const pixelWidth = Math.round(width * dpr);
   const pixelHeight = Math.round(height * dpr);
   if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {

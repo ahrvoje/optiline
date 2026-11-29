@@ -186,6 +186,23 @@ Single page, no navigation. Main parts: track list, track view (canvas), control
 
 The page must work at a desktop width of 1080 px and above (`tests/e2e/responsive-layout.spec.ts`).
 
+### 9.1 Small windows and touch
+
+The design size of the page is 1024 x 700 px. In a smaller window (a phone, in either orientation) the whole page is scaled down until it fills the window; no part of the page is cut off.
+
+Touch input (`tests/e2e/touch-gestures.spec.ts`):
+
+| Gesture | Requirement |
+| --- | --- |
+| One-finger slide | on a list: scrolls the list. On the track view: moves the track camera, or a guide node of the track editor. On the profile chart: moves the profile cursor. It changes nothing else |
+| Two-finger slide | moves the whole page, on any element (list, track view, chart, control). The list under the fingers does not scroll and the track camera does not move. The page edges stop at the window edges, so the fitted page does not move |
+| One-finger double tap | zooms the whole page by a factor of 2 about the tap point; the next double tap goes back to the fitted page. It changes nothing else: no button, list of choices, track, legend entry, camera or cursor |
+| Two-finger pinch | on the track view: zooms the track camera about the center of the fingers. On any other element: no effect (the page has only the two zoom steps of the double tap) |
+| Single tap | operates the control under the finger. Because of the double tap, it does so 300 ms after the finger lifts |
+| Text or number field | the browser handles a one-finger touch itself: focus, keyboard, text selection. A double tap on a field does not zoom the page |
+
+The browser's own page zoom, page scroll and pull-to-refresh are off. Mouse input is not changed by the touch rules.
+
 ## 10. Storage and file formats
 
 All user data stays in the browser (IndexedDB database `optiline`, version 1). Nothing is sent to a server.
@@ -229,8 +246,8 @@ The product is accepted when all of these pass.
 | Check | Command | Expected |
 | --- | --- | --- |
 | Types | `npx tsc --noEmit` | no error |
-| Unit tests | `npx vitest run` | 67 tests pass |
-| Browser tests | `npx playwright test --project=desktop` | 4 tests pass |
+| Unit tests | `npx vitest run` | 71 tests pass |
+| Browser tests | `npx playwright test --project=desktop` | 11 tests pass |
 
 What the unit tests prove (`tests/unit/solver.test.ts` and others):
 
@@ -250,6 +267,7 @@ What the unit tests prove (`tests/unit/solver.test.ts` and others):
 | Pass expectation and pass assignment | describe "calibrated pass expectation" |
 | Maneuver loop rules | `tests/unit/overtake-demo.test.ts` |
 | Legend and drawing use the same strokes; real-line rings | `tests/unit/intermediate-rendering.test.ts` |
+| A small window shows the whole page; only `ui-view.ts` reads a screen box | `tests/unit/ui-view.test.ts` |
 | Lab tracks close exactly and have exact offset edges | `tests/unit/catalog.test.ts` |
 | Old saved profiles still open | `tests/unit/v2-persistence.test.ts`, `tests/unit/v2-representations.test.ts` |
 

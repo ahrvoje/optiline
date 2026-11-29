@@ -35,6 +35,8 @@ Optiline is a static web page. It has two threads and an offline data pipeline.
 | --- | --- |
 | `src/index.html`, `src/*.css` | page markup and styles |
 | `src/main.ts` | page logic: state, events, worker requests, playback, analysis tables |
+| `src/ui-view.ts` | the one transform between layout pixels and screen pixels: fit of the page into a small window, UI zoom, UI slide |
+| `src/touch-gestures.ts` | the one recognizer for touch input: tap, double tap, drag, scroll, slide, pinch |
 | `src/workers/solver-worker.ts` | the only worker; runs every solve and analysis |
 | `src/solver/periodic-spline.ts` | closed cubic spline, arc-length resampling (LO 2.2, 2.3) |
 | `src/solver/track-grid.ts` | station grid from an outline (LO 2.4) |
@@ -91,6 +93,34 @@ The raw OpenF1 downloads (section 6), the build output folder `dist/`, and `node
 - the playback and camera state, the saved profiles, the track editor state.
 
 One `requestAnimationFrame` loop updates the playback or the maneuver loop, syncs the legend, and renders the scene.
+
+#### 3.1.1 UI view
+
+The page design needs 1024 x 700 layout pixels (`MIN_WIDTH`, `MIN_HEIGHT` in `src/ui-view.ts`). In a smaller window the layout keeps at least that size, with the aspect ratio of the window, and a CSS transform on `#app` scales the whole page down until it fills the window (`fitLayout`). In a window of the design size or larger there is no transform and the style sheet sizes the page.
+
+The same transform holds the UI zoom (`toggleUiZoom`: factor `ZOOM_FACTOR` = 2 about a screen point, 160 ms) and the UI slide (`slideUi`; the page edges stop at the window edges). The layout does not change with zoom or slide, so the track camera, the chart and the controls keep their state.
+
+- `layoutBox(element)` gives the screen position of an element and its size in layout pixels. All drawing sizes and all pointer positions go through it.
+- `pixelRatio()` gives the device pixels per layout pixel for a canvas backing store. It includes the fit scale and the zoom, so a canvas has the resolution of its screen area.
+- `window` resize calls `layoutUi` first, then the code that reads sizes.
+- `html` has `touch-action: none` and `overscroll-behavior: none`; `body` has `overflow: clip`. The browser has no zoom, no page scroll and no scroll position of its own; it scrolls only the lists.
+
+#### 3.1.2 Pointer input
+
+Mouse and pen use pointer events on the two canvases (`bindCamera` and `bindUi` in `src/main.ts`): wheel zooms the track view, a drag moves it or a guide node, a double click fits the track, a drag on the chart moves the profile cursor.
+
+Touch uses `src/touch-gestures.ts` only. One touch sequence (first finger down to last finger up) is exactly one of:
+
+| Gesture | Condition | Effect |
+| --- | --- | --- |
+| tap | one finger, less than 10 px movement, at most 500 ms | after 300 ms without a second tap: the focus leaves the active field, then the control gets a click (a list of choices: `showPicker`; a surface: its `tap`) |
+| double tap | second tap starts within 300 ms, within 40 px | `toggleUiZoom` at the tap point; no control gets a click |
+| drag | one finger moves on a surface (track view, chart) | the surface gets begin, move, end: the same `viewDrag` object that the mouse uses, or the profile cursor |
+| scroll | one finger moves on another element | the browser scrolls the list under the finger |
+| slide | two fingers, center moves first | `slideUi`, on any element |
+| pinch | two fingers on the track view, distance changes first | `zoomCameraAt` about the center of the fingers (the wheel uses the same function) |
+
+A two-finger gesture locks to slide or to pinch when the center or the distance has changed by 10 px; the larger change decides. The pinch is possible only if both fingers started on the track view. A touch within 150 ms after a scroll movement stops the scroll and is not a tap. On a text or number field the browser handles a one-finger touch itself (focus, keyboard, text selection); the same holds for a list of choices if the browser has no `showPicker` or refuses it.
 
 ### 3.2 Worker and protocol
 
@@ -218,6 +248,10 @@ Each of these contracts is held by structure, not by care.
 | A stale answer is never shown | request id per kind; an event with another id is dropped |
 | STOP leaves no partial state | STOP terminates the worker; the page keeps its previous line |
 | Legend and drawing agree | both read `LINE_STYLES`, `ZONE_COLORS`; `strokesOf` gives the stroke passes of a style to both |
+| Layout pixels and screen pixels are not mixed | `layoutBox` and `pixelRatio` in `ui-view.ts` are the only readers of a screen box and of the device pixel ratio; `tests/unit/ui-view.test.ts` scans the source for any other reader |
+| A mouse handler never sees a touch | `touch-gestures.ts` stops the pointer events of a touch at the window (capture phase) |
+| A double tap operates no control | the default of every touchend is cancelled, so the browser makes no click from a touch; the delayed tap of `touch-gestures.ts` is the only way from a touch to a control |
+| A list does not scroll under two fingers | two-finger moves are cancelled; a scroll that started before the second finger landed is stopped (`lockScroll`) |
 | A corridor cannot push the car off the track | `offsetBounds` applies the track limit after the corridor limit (LO 5.5) |
 | The demonstration and the analysis agree on a pass | both use the claim allowance at the squeeze point (LO 9.7, 9.10) |
 | Real line and edge correction belong to the present centerline | both files carry the point count; the build leaves them out if it differs |
@@ -235,6 +269,8 @@ Each of these contracts is held by structure, not by care.
 | The default car | `DEFAULT_VEHICLE` | calibration steps 3 to 5 |
 | A circuit | `tracks/source/<id>.csv`, `<id>.json` | the full order of section 6 |
 | A line style | `LINE_STYLES` in `display-list.ts` | nothing else: the legend follows |
+| A touch gesture or its limits | `touch-gestures.ts` (constants at the top) | `tests/e2e/touch-gestures.spec.ts`; the table of section 3.1.2 |
+| A new element that takes a one-finger drag | add it to `surfaces` in `bindCamera` (`main.ts`); give it `touch-action: none` | a touch test for it |
 | A worker message | `protocol.ts` | the compiler shows every place to update (`satisfies SolverCommand`, the event union) |
 
 The car model is written out in three places (`lap-model.ts` with `min-time.ts`, and `optimizer/profile.ts`) on purpose: the independent evaluator must not share code with the solver, or it could not find an error in it.

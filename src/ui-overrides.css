@@ -521,3 +521,21 @@
     min-width: 0;
   }
 }
+
+/* UI view and touch gestures (src/ui-view.ts, src/touch-gestures.ts). */
+html {
+  /* The page has its own zoom and slide. The browser only scrolls the lists:
+     an element that can scroll takes a one-finger pan in spite of this rule. */
+  touch-action: none;
+  /* No pull-to-refresh at the end of a list. */
+  overscroll-behavior: none;
+}
+
+body {
+  /* No scroll position can exist, so the transform of #app is the only offset of the page. */
+  overflow: clip;
+}
+
+#app {
+  transform-origin: 0 0;
+}

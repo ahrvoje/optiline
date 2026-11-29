@@ -75,6 +75,8 @@ import type {
   TrajectoryMessage,
 } from "@/solver/protocol";
 import { referenceLine, solverGrid, trackDistances } from "@/solver/track-model";
+import { bindTouchGestures, type TouchSurface } from "@/touch-gestures";
+import { layoutBox, layoutUi, slideUi, toggleUiZoom } from "@/ui-view";
 
 const $=<T extends HTMLElement>(id:string):T=>document.getElementById(id) as T;
 const canvas=$("track-canvas") as HTMLCanvasElement,chart=$("profile-canvas") as HTMLCanvasElement;
@@ -332,7 +334,7 @@ function rebuildZones():void{
 function legendReserve(viewWidth:number):number{return($("track-legend") as HTMLDetailsElement).open&&viewWidth>=3*LEGEND_RESERVE_PX?LEGEND_RESERVE_PX:0;}
 /** Fit world bounds, with padding in metres, into the part of the track view beside the legend. */
 function fitView(bounds:{minX:number;minY:number;maxX:number;maxY:number},pad:number):void{
-  const rect=canvas.getBoundingClientRect(),reserve=legendReserve(rect.width);
+  const rect=layoutBox(canvas),reserve=legendReserve(rect.width);
   scene.camera=fitAllCamera({minX:bounds.minX-pad,minY:bounds.minY-pad,maxX:bounds.maxX+pad,maxY:bounds.maxY+pad},rect.width-reserve,rect.height);
   scene.camera.centerX-=reserve/(2*scene.camera.scale);
 }
@@ -424,7 +426,7 @@ function updateDemo():void{
   }
   if(!demo.follow||scene.vehicles.length===0)return;
   // The view closes in as the cars close up, so the side-by-side phase is large on the screen.
-  const first=scene.vehicles[0]!,second=scene.vehicles[1]??first,rect=canvas.getBoundingClientRect();
+  const first=scene.vehicles[0]!,second=scene.vehicles[1]??first,rect=layoutBox(canvas);
   const target=Math.min(DEMO_VIEW_MAX_M,Math.max(DEMO_VIEW_MIN_M,2.2*Math.hypot(first.x-second.x,first.y-second.y)+40));
   demo.viewM+=.06*(target-demo.viewM);
   const scale=demo.zoom*Math.min(rect.width,rect.height)/demo.viewM;
@@ -557,7 +559,7 @@ function parameterAt(nodes:ProfileNodeJson[],time:number,lap:number):number{cons
 
 function updateRace():void{const entries=raceEntries(),time=raceTime(),focusedEntry=entries.find(entry=>entry.id===focusId)??entries[0]!;if(playing){profileCursorTime=((time%focusedEntry.lap)+focusedEntry.lap)%focusedEntry.lap;drawChart();}scene.vehicles=[];scene.labels=[];let focusedPose:ReturnType<typeof evaluateLineFrame>|null=null,focusedVehicle:VehicleSettings|null=null;
   for(const entry of entries){const parameter=parameterAt(entry.nodes,time,entry.lap),pose=evaluateLineFrame(entry.line,parameter),focused=entry.id===focusId,v=entry.vehicle;scene.vehicles.push({x:pose.x,y:pose.y,tx:pose.tx,ty:pose.ty,lengthM:v.lengthM,widthM:v.widthM,color:entry.color,focused,label:entry.label,envelope:{lengthM:v.lengthM+2*v.safetyMarginM,widthM:v.widthM+2*v.safetyMarginM}});scene.labels.push({x:pose.x,y:pose.y,text:entry.label,color:entry.color});if(focused){focusedPose=pose;focusedVehicle=v;}}
-  if(zoomed&&focusedPose&&focusedVehicle){const r=canvas.getBoundingClientRect();scene.camera=zoomedCamera(focusedPose.x,focusedPose.y,focusedPose.tx,focusedPose.ty,focusedVehicle.lengthM,focusedVehicle.widthM,r.width,r.height);}}
+  if(zoomed&&focusedPose&&focusedVehicle){const r=layoutBox(canvas);scene.camera=zoomedCamera(focusedPose.x,focusedPose.y,focusedPose.tx,focusedPose.ty,focusedVehicle.lengthM,focusedVehicle.widthM,r.width,r.height);}}
 
 async function saveCurrent():Promise<void>{if(!currentOptimized||!currentCheck?.verified){showToast("Only a verified optimized trajectory can be saved.");return;}const now=new Date(),id=crypto.randomUUID();
   let maxUtilization=0;for(const node of currentProfile.nodes)maxUtilization=Math.max(maxUtilization,node.stability);
@@ -569,23 +571,36 @@ function seekProfile(clientX:number):void{const primary=focusedChartProfile(),ti
 
 /* ------------------------------ canvas pointer ------------------------------ */
 
-function editorWorldPoint(clientX:number,clientY:number):[number,number]{const rect=canvas.getBoundingClientRect(),x=(clientX-rect.left-rect.width/2)/scene.camera.scale+scene.camera.centerX,y=-(clientY-rect.top-rect.height/2)/scene.camera.scale+scene.camera.centerY;return[x,y];}
-function beginNodeDrag(event:PointerEvent):boolean{if(editingFingerprint===null||editBusy)return false;const point=editorWorldPoint(event.clientX,event.clientY),threshold=12/scene.camera.scale;let nearest=-1,distance=Infinity;for(let i=0;i<editingNodes.length;i++){const node=editingNodes[i]!,candidate=Math.hypot(node[0]-point[0],node[1]-point[1]);if(candidate<distance){nearest=i;distance=candidate;}}if(nearest<0||distance>threshold)return false;editingNode=nearest;canvas.setPointerCapture(event.pointerId);event.preventDefault();return true;}
-function moveNodeDrag(event:PointerEvent):void{if(editingNode<0)return;editingNodes[editingNode]=editorWorldPoint(event.clientX,event.clientY);scene.editNodes=editingNodes;event.preventDefault();}
-function endNodeDrag(event:PointerEvent):void{if(editingNode<0)return;moveNodeDrag(event);editingNode=-1;if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);void persistTrackEdit();}
-/** Wheel zooms about the pointer; a drag on free canvas pans; a double click fits the track. */
+function editorWorldPoint(clientX:number,clientY:number):[number,number]{const box=layoutBox(canvas),x=((clientX-box.left)/box.scale-box.width/2)/scene.camera.scale+scene.camera.centerX,y=-((clientY-box.top)/box.scale-box.height/2)/scene.camera.scale+scene.camera.centerY;return[x,y];}
+function beginNodeDrag(clientX:number,clientY:number):boolean{if(editingFingerprint===null||editBusy)return false;const point=editorWorldPoint(clientX,clientY),threshold=12/(layoutBox(canvas).scale*scene.camera.scale);let nearest=-1,distance=Infinity;for(let i=0;i<editingNodes.length;i++){const node=editingNodes[i]!,candidate=Math.hypot(node[0]-point[0],node[1]-point[1]);if(candidate<distance){nearest=i;distance=candidate;}}if(nearest<0||distance>threshold)return false;editingNode=nearest;return true;}
+function moveNodeDrag(clientX:number,clientY:number):void{if(editingNode<0)return;editingNodes[editingNode]=editorWorldPoint(clientX,clientY);scene.editNodes=editingNodes;}
+function endNodeDrag(clientX:number,clientY:number):void{if(editingNode<0)return;moveNodeDrag(clientX,clientY);editingNode=-1;void persistTrackEdit();}
+/** Zoom the track view by a factor about a screen point. The wheel and the pinch use it. */
+function zoomCameraAt(clientX:number,clientY:number,factor:number):void{const before=editorWorldPoint(clientX,clientY);if(demo?.follow){demo.zoom=Math.min(8,Math.max(.25,demo.zoom*factor));return;}zoomed=false;scene.camera={...scene.camera,scale:Math.min(60,Math.max(.01,scene.camera.scale*factor))};const after=editorWorldPoint(clientX,clientY);scene.camera.centerX+=before[0]-after[0];scene.camera.centerY+=before[1]-after[1];syncButtons();}
+/** One drag on the track view: it moves a guide node of the track editor, else the camera. The mouse and the touch gestures use it. */
+const viewDrag:TouchSurface={
+  begin(x,y){if(!beginNodeDrag(x,y))panning={x,y,centerX:scene.camera.centerX,centerY:scene.camera.centerY};},
+  move(x,y){if(editingNode>=0){moveNodeDrag(x,y);return;}if(!panning)return;const dx=x-panning.x,dy=y-panning.y,scale=layoutBox(canvas).scale*scene.camera.scale;if(Math.abs(dx)+Math.abs(dy)<3)return;zoomed=false;if(demo)demo.follow=false;scene.camera={...scene.camera,centerX:panning.centerX-dx/scale,centerY:panning.centerY+dy/scale};},
+  end(x,y){if(editingNode>=0){endNodeDrag(x,y);return;}panning=null;syncButtons();},
+  cancel(){panning=null;if(editingNode>=0){editingNode=-1;editingNodes=track.source.centerGatesM.map(([x,y])=>[x,y]);scene.editNodes=editingNodes;}},
+  pinch:zoomCameraAt,
+};
+/** A drag on the profile chart moves the profile cursor; so does a tap. */
+const chartDrag:TouchSurface={begin:seekProfile,move:seekProfile,end(){},cancel(){},tap:seekProfile};
+/** Mouse: wheel zooms about the pointer; a drag on free canvas pans; a double click fits the track. Touch: see `src/touch-gestures.ts`. */
 function bindCamera():void{
-  canvas.addEventListener("wheel",event=>{event.preventDefault();const before=editorWorldPoint(event.clientX,event.clientY),factor=Math.exp(-event.deltaY*.0015);if(demo?.follow){demo.zoom=Math.min(8,Math.max(.25,demo.zoom*factor));return;}zoomed=false;scene.camera={...scene.camera,scale:Math.min(60,Math.max(.01,scene.camera.scale*factor))};const after=editorWorldPoint(event.clientX,event.clientY);scene.camera.centerX+=before[0]-after[0];scene.camera.centerY+=before[1]-after[1];syncButtons();},{passive:false});
-  canvas.addEventListener("pointerdown",event=>{if(beginNodeDrag(event))return;panning={x:event.clientX,y:event.clientY,centerX:scene.camera.centerX,centerY:scene.camera.centerY};canvas.setPointerCapture(event.pointerId);});
-  canvas.addEventListener("pointermove",event=>{if(editingNode>=0){moveNodeDrag(event);return;}if(!panning)return;const dx=event.clientX-panning.x,dy=event.clientY-panning.y;if(Math.abs(dx)+Math.abs(dy)<3)return;zoomed=false;if(demo)demo.follow=false;scene.camera={...scene.camera,centerX:panning.centerX-dx/scene.camera.scale,centerY:panning.centerY+dy/scene.camera.scale};});
-  canvas.addEventListener("pointerup",event=>{if(editingNode>=0){endNodeDrag(event);return;}if(panning&&canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);panning=null;syncButtons();});
-  canvas.addEventListener("pointercancel",event=>{panning=null;if(editingNode>=0){editingNode=-1;if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);editingNodes=track.source.centerGatesM.map(([x,y])=>[x,y]);scene.editNodes=editingNodes;}});
+  canvas.addEventListener("wheel",event=>{event.preventDefault();zoomCameraAt(event.clientX,event.clientY,Math.exp(-event.deltaY*.0015));},{passive:false});
+  canvas.addEventListener("pointerdown",event=>{viewDrag.begin(event.clientX,event.clientY);if(editingNode>=0)event.preventDefault();canvas.setPointerCapture(event.pointerId);});
+  canvas.addEventListener("pointermove",event=>viewDrag.move(event.clientX,event.clientY));
+  canvas.addEventListener("pointerup",event=>{if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);viewDrag.end(event.clientX,event.clientY);});
+  canvas.addEventListener("pointercancel",event=>{if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);viewDrag.cancel();});
   canvas.addEventListener("dblclick",()=>{zoomed=false;fitCamera();syncButtons();});
+  bindTouchGestures({surfaces:new Map<Element,TouchSurface>([[canvas,viewDrag],[chart,chartDrag]]),slide:slideUi,doubleTap:(x,y)=>{toggleUiZoom(x,y);drawChart();}});
 }
 
 function setTab(tab:"configuration"|"analysis"):void{$("control-panel").dataset.tab=tab;$("tab-configuration").setAttribute("aria-selected",String(tab==="configuration"));$("tab-analysis").setAttribute("aria-selected",String(tab==="analysis"));}
 
-function bindUi():void{renderSettings();renderProfileLabels();renderAnalysis();$("optimize-button").onclick=()=>{if(optimizing)stopOptimizer();else startOptimizer();};$("reset-button").onclick=resetSettings;$("play-button").onclick=togglePlay;$("save-button").onclick=()=>void saveCurrent();$("zoom-button").onclick=()=>{zoomed=!zoomed;if(!zoomed)fitCamera();syncButtons();};
+function bindUi():void{layoutUi($("app"));renderSettings();renderProfileLabels();renderAnalysis();$("optimize-button").onclick=()=>{if(optimizing)stopOptimizer();else startOptimizer();};$("reset-button").onclick=resetSettings;$("play-button").onclick=togglePlay;$("save-button").onclick=()=>void saveCurrent();$("zoom-button").onclick=()=>{zoomed=!zoomed;if(!zoomed)fitCamera();syncButtons();};
   $("new-track-button").onclick=()=>void createOvalTrack();$("track-editor-done").onclick=()=>{leaveTrackEditor();renderTrackList();showToast("Track editor closed.");};($("track-editor-name") as HTMLInputElement).addEventListener("change",event=>void persistTrackEdit((event.target as HTMLInputElement).value));
   bindCamera();
   $("tab-configuration").onclick=()=>setTab("configuration");$("tab-analysis").onclick=()=>setTab("analysis");
@@ -605,7 +620,7 @@ function bindUi():void{renderSettings();renderProfileLabels();renderAnalysis();$
     // The real line is shown while the run features it; its legend checkbox can hide it again.
     if(focusId==="real"){realLineVisible=true;if(scene.realLine)scene.realLine.visible=true;}
     const primary=focusedChartProfile(),lap=primary.lapTime??currentProfile.lapTime;profileCursorTime=((raceTime()%lap)+lap)%lap;refreshRaceLines();rebuildZones();drawChart();};($("speed-select") as HTMLSelectElement).onchange=e=>{const old=raceTime();playbackRate=Number((e.target as HTMLSelectElement).value);pausedRaceTime=old;if(playing)playStart=performance.now()-old*1000/playbackRate;};
-  window.addEventListener("resize",()=>{if(!zoomed)fitCamera();drawChart();});}
+  window.addEventListener("resize",()=>{layoutUi($("app"));if(!zoomed)fitCamera();drawChart();});}
 
 function frame():void{if(demo)updateDemo();else updateRace();updateRunElapsed();syncLegend();renderer.render(scene);requestAnimationFrame(frame);}
 
