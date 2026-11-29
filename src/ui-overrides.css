@@ -64,24 +64,41 @@
   padding-right: 4px;
 }
 
-.top-left {
-  right: 174px;
-  flex-direction: row;
-  align-items: baseline;
-  gap: 10px;
-  min-width: 0;
+/* Texts and controls on the track view. One grid places them, so they cannot
+   cover one another and no size of one is written into the position of another:
+   title and legend on the left, RUN LINE on the right, the numbers at the bottom. */
+.viewer-overlays {
+  position: absolute;
+  inset: 14px 14px 15px 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  pointer-events: none;
 }
 
-.top-left span {
-  flex: 0 0 auto;
+.viewer-overlays > .viewer-overlay {
+  position: static;
+}
+
+/* A long title goes to more lines; the legend below it moves down. The bar of
+   the track editor is the last line of the title. */
+.top-left {
+  grid-area: 1 / 1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  min-width: 0;
 }
 
 .top-left small {
-  min-width: 0;
   margin-top: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+.top-right {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: start;
 }
 
 .run-status {
@@ -263,15 +280,14 @@
 }
 
 .track-editor {
-  position: absolute;
-  z-index: 3;
-  top: 58px;
-  left: 50%;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  transform: translateX(-50%);
+  margin-top: 6px;
   padding: 7px 8px;
+  pointer-events: auto;
+  text-shadow: none;
   border: 1px solid #68451f;
   border-radius: 4px;
   background: #11161be8;
@@ -364,9 +380,6 @@
 .setting-label {
   display: block;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .setting-comment {
@@ -415,7 +428,7 @@
 }
 
 .viewer-footer {
-  right: 18px;
+  grid-area: 3 / 1 / 4 / 3;
   display: flex;
   align-items: stretch;
 }
@@ -474,7 +487,9 @@
   height: calc(100% - 28px);
 }
 
-@media (max-width: 1150px) {
+/* The narrow layout. The condition reads the width of the page layout (#app), not
+   the width of the window: in a small window the two are different (src/ui-view.ts). */
+@container app (max-width: 1150px) {
   .workspace {
     grid-template-columns: minmax(500px, 1fr) 260px;
   }
@@ -538,4 +553,6 @@ body {
 
 #app {
   transform-origin: 0 0;
+  /* The layout width that the style rules read ("@container app"). */
+  container: app / inline-size;
 }

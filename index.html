@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101317"><link rel="icon" type="image/svg+xml" href="./favicon.svg"><title>Optiline · Racing Line Lab</title>  <script type="module" crossorigin src="./assets/index-B14mdC2n.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dce21t3t.css">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101317"><link rel="icon" type="image/svg+xml" href="./favicon.svg"><title>Optiline · Racing Line Lab</title>  <script type="module" crossorigin src="./assets/index-NuJ2aoLe.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D_wQot_N.css">
 </head>
 <body>
   <div id="app" class="shell">
@@ -25,12 +25,13 @@
     <main class="workspace">
       <section class="viewer-panel">
         <canvas id="track-canvas" aria-label="Track layout and racing lines"></canvas>
-        <div id="track-editor" class="track-editor" hidden><label for="track-editor-name">CUSTOM TRACK</label><input id="track-editor-name" maxlength="80"><span>DRAG ORANGE NODES</span><button id="track-editor-done" type="button">DONE</button></div>
-        <div class="viewer-overlay top-left"><span id="track-name">—</span><small id="track-meta">—</small><small id="track-attribution" class="track-attribution"></small></div>
-        <details id="track-legend" class="viewer-overlay track-legend" open><summary>LEGEND</summary><div id="track-legend-items"></div></details>
-        <div class="viewer-overlay top-right"><label for="focus-select" title="Line that the run features: its car has the focus, and the chart shows its profile">RUN LINE</label><select id="focus-select"><option value="current">Current line</option></select></div>
-        <div class="viewer-overlay bottom-left viewer-footer">
-          <div class="metrics"><div><b id="lap-time">—</b><small>LAP TIME</small></div><div><b id="line-length">—</b><small>LINE LENGTH</small></div><div><b id="station-rate">—</b><small>ITERATIONS</small></div><div><b id="candidate-count">—</b><small>EDGE CLEARANCE</small></div><div><b id="optimization-time">—</b><small>OPT TIME</small></div></div>
+        <div class="viewer-overlays">
+          <div class="viewer-overlay top-left"><span id="track-name">—</span><small id="track-meta">—</small><small id="track-attribution" class="track-attribution"></small><div id="track-editor" class="track-editor" hidden><label for="track-editor-name">CUSTOM TRACK</label><input id="track-editor-name" maxlength="80"><span>DRAG ORANGE NODES</span><button id="track-editor-done" type="button">DONE</button></div></div>
+          <details id="track-legend" class="viewer-overlay track-legend" open><summary>LEGEND</summary><div id="track-legend-items"></div></details>
+          <div class="viewer-overlay top-right"><label for="focus-select" title="Line that the run features: its car has the focus, and the chart shows its profile">RUN LINE</label><select id="focus-select"><option value="current">Current line</option></select></div>
+          <div class="viewer-overlay bottom-left viewer-footer">
+            <div class="metrics"><div><b id="lap-time">—</b><small>LAP TIME</small></div><div><b id="line-length">—</b><small>LINE LENGTH</small></div><div><b id="station-rate">—</b><small>ITERATIONS</small></div><div><b id="candidate-count">—</b><small>EDGE CLEARANCE</small></div><div><b id="optimization-time">—</b><small>OPT TIME</small></div></div>
+          </div>
         </div>
       </section>
       <section id="control-panel" class="control-panel" data-tab="configuration">

@@ -105,15 +105,17 @@ export function bindTouchGestures(host: TouchGestureHost): void {
   function lockScroll(): void {
     if (locked) return;
     for (let element: Element | null = target; element; element = element.parentElement) {
-      if (element instanceof HTMLElement && /auto|scroll/.test(getComputedStyle(element).overflowY)) {
+      if (!(element instanceof HTMLElement)) continue;
+      const style = getComputedStyle(element);
+      if (/auto|scroll/.test(style.overflowX + style.overflowY)) {
         locked = element;
-        element.style.overflowY = "hidden";
+        element.style.overflow = "hidden";
         return;
       }
     }
   }
   function unlockScroll(): void {
-    if (locked) locked.style.overflowY = "";
+    if (locked) locked.style.overflow = "";
     locked = null;
   }
   function find(touches: TouchList, identifier: number): Touch | null {

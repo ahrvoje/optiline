@@ -104,6 +104,9 @@ The same transform holds the UI zoom (`toggleUiZoom`: factor `ZOOM_FACTOR` = 2 a
 - `pixelRatio()` gives the device pixels per layout pixel for a canvas backing store. It includes the fit scale and the zoom, so a canvas has the resolution of its screen area.
 - `window` resize calls `layoutUi` first, then the code that reads sizes.
 - `html` has `touch-action: none` and `overscroll-behavior: none`; `body` has `overflow: clip`. The browser has no zoom, no page scroll and no scroll position of its own; it scrolls only the lists.
+- The page has a wide and a narrow layout; the limit is a layout width of 1150 px. The style rules of the narrow layout are container queries on `#app` (`@container app`), so they read the layout width. A media query reads the window width, and in a small window that is not the layout width: a phone in landscape (844 x 390) has a layout of 1515 x 700 and gets the wide layout. No style sheet has a media query on the window size or a viewport unit; `tests/unit/ui-view.test.ts` scans for them.
+- The texts and controls on the track view are the cells of one grid (`.viewer-overlays`): the title block (with the bar of the track editor as its last line) and the legend on the left, RUN LINE on the right, the numbers at the bottom. A long title goes to more lines and the legend moves down. The legend takes the pointer, so a drag or a wheel on it does not move the track view.
+- A box whose content can be larger than the box scrolls; it does not hide the content. The legend scrolls if the track view is too low for it. The panel of the overtake analysis scrolls sideways in the narrow layout, where the corner table is wider than the panel; the corner column of the table stays in view. `tests/e2e/content-reach.spec.ts` measures all of this at six window sizes.
 
 #### 3.1.2 Pointer input
 
@@ -249,9 +252,11 @@ Each of these contracts is held by structure, not by care.
 | STOP leaves no partial state | STOP terminates the worker; the page keeps its previous line |
 | Legend and drawing agree | both read `LINE_STYLES`, `ZONE_COLORS`; `strokesOf` gives the stroke passes of a style to both |
 | Layout pixels and screen pixels are not mixed | `layoutBox` and `pixelRatio` in `ui-view.ts` are the only readers of a screen box and of the device pixel ratio; `tests/unit/ui-view.test.ts` scans the source for any other reader |
+| A layout rule reads the layout width, not the window width | the narrow layout is a container query on `#app`; `tests/unit/ui-view.test.ts` scans the style sheets for a media query on the window size and for viewport units |
+| The overlays of the track view do not cover one another | they are the cells of one grid (`.viewer-overlays`); no position of one holds a size of another |
 | A mouse handler never sees a touch | `touch-gestures.ts` stops the pointer events of a touch at the window (capture phase) |
 | A double tap operates no control | the default of every touchend is cancelled, so the browser makes no click from a touch; the delayed tap of `touch-gestures.ts` is the only way from a touch to a control |
-| A list does not scroll under two fingers | two-finger moves are cancelled; a scroll that started before the second finger landed is stopped (`lockScroll`) |
+| A list does not scroll under two fingers | two-finger moves are cancelled; a scroll that started before the second finger landed is stopped in both directions (`lockScroll`) |
 | A corridor cannot push the car off the track | `offsetBounds` applies the track limit after the corridor limit (LO 5.5) |
 | The demonstration and the analysis agree on a pass | both use the claim allowance at the squeeze point (LO 9.7, 9.10) |
 | Real line and edge correction belong to the present centerline | both files carry the point count; the build leaves them out if it differs |
@@ -270,6 +275,8 @@ Each of these contracts is held by structure, not by care.
 | A circuit | `tracks/source/<id>.csv`, `<id>.json` | the full order of section 6 |
 | A line style | `LINE_STYLES` in `display-list.ts` | nothing else: the legend follows |
 | A touch gesture or its limits | `touch-gestures.ts` (constants at the top) | `tests/e2e/touch-gestures.spec.ts`; the table of section 3.1.2 |
+| A style rule for one of the two layouts | `@container app (max-width: 1150px)` in the style sheet; never `@media` with a width or a height | `tests/e2e/content-reach.spec.ts` |
+| A new text or control on the track view | a cell of `.viewer-overlays`, or a part of an existing cell | `tests/e2e/content-reach.spec.ts` |
 | A new element that takes a one-finger drag | add it to `surfaces` in `bindCamera` (`main.ts`); give it `touch-action: none` | a touch test for it |
 | A worker message | `protocol.ts` | the compiler shows every place to update (`satisfies SolverCommand`, the event union) |
 

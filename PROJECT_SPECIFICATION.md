@@ -190,11 +190,20 @@ The page must work at a desktop width of 1080 px and above (`tests/e2e/responsiv
 
 The design size of the page is 1024 x 700 px. In a smaller window (a phone, in either orientation) the whole page is scaled down until it fills the window; no part of the page is cut off.
 
+The page has a wide layout and a narrow layout. The layout width decides (limit 1150 px), not the window width: a phone in landscape has the wide layout, a phone in portrait has the narrow layout.
+
+No text and no control is cut off without a way to bring it into view (`tests/e2e/content-reach.spec.ts`, six window sizes from 390 x 844 to 1440 x 900):
+
+- In the narrow layout the corner table of the overtake analysis is wider than its panel. The panel scrolls sideways, and the corner column stays in view beside the scrolled columns.
+- The legend scrolls if the track view is too low for it.
+- A long track title goes to more lines. The title, the legend, the RUN LINE list, the numbers of the track view and the bar of the track editor do not cover one another.
+- Exception: the status line of the top bar ends with three dots if a long status does not fit.
+
 Touch input (`tests/e2e/touch-gestures.spec.ts`):
 
 | Gesture | Requirement |
 | --- | --- |
-| One-finger slide | on a list: scrolls the list. On the track view: moves the track camera, or a guide node of the track editor. On the profile chart: moves the profile cursor. It changes nothing else |
+| One-finger slide | on a list: scrolls the list (the panel of the overtake analysis also sideways). On the track view: moves the track camera, or a guide node of the track editor. On the profile chart: moves the profile cursor. It changes nothing else |
 | Two-finger slide | moves the whole page, on any element (list, track view, chart, control). The list under the fingers does not scroll and the track camera does not move. The page edges stop at the window edges, so the fitted page does not move |
 | One-finger double tap | zooms the whole page by a factor of 2 about the tap point; the next double tap goes back to the fitted page. It changes nothing else: no button, list of choices, track, legend entry, camera or cursor |
 | Two-finger pinch | on the track view: zooms the track camera about the center of the fingers. On any other element: no effect (the page has only the two zoom steps of the double tap) |
@@ -267,7 +276,8 @@ What the unit tests prove (`tests/unit/solver.test.ts` and others):
 | Pass expectation and pass assignment | describe "calibrated pass expectation" |
 | Maneuver loop rules | `tests/unit/overtake-demo.test.ts` |
 | Legend and drawing use the same strokes; real-line rings | `tests/unit/intermediate-rendering.test.ts` |
-| A small window shows the whole page; only `ui-view.ts` reads a screen box | `tests/unit/ui-view.test.ts` |
+| A small window shows the whole page; only `ui-view.ts` reads a screen box; no style rule reads the window size | `tests/unit/ui-view.test.ts` |
+| No content is cut off without a scroll, on a phone and on a desktop; one finger scrolls the corner table sideways | `tests/e2e/content-reach.spec.ts` |
 | Lab tracks close exactly and have exact offset edges | `tests/unit/catalog.test.ts` |
 | Old saved profiles still open | `tests/unit/v2-persistence.test.ts`, `tests/unit/v2-representations.test.ts` |
 

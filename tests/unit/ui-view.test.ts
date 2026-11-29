@@ -7,11 +7,11 @@ import { fitLayout, layoutBox, MIN_HEIGHT, MIN_WIDTH } from "@/ui-view";
 
 const SOURCE_ROOT = fileURLToPath(new URL("../../src", import.meta.url));
 
-function sourceFiles(directory: string): string[] {
+function sourceFiles(directory: string, extension = ".ts"): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
     const path = join(directory, entry.name);
-    if (entry.isDirectory()) return sourceFiles(path);
-    return entry.name.endsWith(".ts") ? [path] : [];
+    if (entry.isDirectory()) return sourceFiles(path, extension);
+    return entry.name.endsWith(extension) ? [path] : [];
   });
 }
 
@@ -43,5 +43,15 @@ describe("UI view", () => {
       .filter(path => !path.endsWith("ui-view.ts"))
       .filter(path => /getBoundingClientRect|devicePixelRatio|offset(Width|Height)|client(Width|Height)/.test(readFileSync(path, "utf8")));
     expect(offenders).toEqual([]);
+  });
+
+  it("has no style rule that reads the window size", () => {
+    // In a small window the layout is larger than the window. A rule for a narrow
+    // layout is a container query on #app ("@container app"), never "@media" or a viewport unit.
+    const windowSize = /@media[^{]*(width|height|aspect-ratio|orientation)|\d(vw|vh|vmin|vmax|[sld]v[wh])\b/;
+    const sheets = sourceFiles(SOURCE_ROOT, ".css");
+    expect(sheets.length).toBeGreaterThan(0);
+    expect(sheets.filter(path => windowSize.test(readFileSync(path, "utf8")))).toEqual([]);
+    expect(sheets.some(path => /@container app /.test(readFileSync(path, "utf8")))).toBe(true);
   });
 });
